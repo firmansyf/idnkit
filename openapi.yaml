@@ -1,0 +1,205 @@
+openapi: 3.1.0
+info:
+  title: idnkit API
+  version: 0.1.0
+  description: |
+    Validasi dan parsing FORMAT data Indonesia. API ini TIDAK memverifikasi identitas
+    dan tidak terhubung ke Dukcapil/DJP. Payload tidak disimpan dan tidak di-log.
+servers:
+  - url: https://api.example.com
+security:
+  - bearerAuth: []
+paths:
+  /v1/nik/parse:
+    post:
+      operationId: parseNik
+      summary: Parse dan validasi struktur NIK
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [nik]
+              properties:
+                nik: { type: string, examples: ["3171014501900001"] }
+      responses:
+        "200":
+          description: Hasil parsing
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/NikResult" }
+        "400": { $ref: "#/components/responses/Problem" }
+        "401": { $ref: "#/components/responses/Problem" }
+        "429": { $ref: "#/components/responses/Problem" }
+  /v1/phone/normalize:
+    post:
+      operationId: normalizePhone
+      summary: Normalisasi nomor HP Indonesia ke E.164
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [phone]
+              properties:
+                phone: { type: string, examples: ["0812-3456-7890"] }
+      responses:
+        "200":
+          description: Hasil normalisasi
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/PhoneResult" }
+        "400": { $ref: "#/components/responses/Problem" }
+        "401": { $ref: "#/components/responses/Problem" }
+        "429": { $ref: "#/components/responses/Problem" }
+  /v1/plate/parse:
+    post:
+      operationId: parsePlate
+      summary: Parse plat nomor kendaraan
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [plate]
+              properties:
+                plate: { type: string, examples: ["B 1234 ABC"] }
+      responses:
+        "200":
+          description: Hasil parsing
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/PlateResult" }
+        "400": { $ref: "#/components/responses/Problem" }
+        "401": { $ref: "#/components/responses/Problem" }
+        "429": { $ref: "#/components/responses/Problem" }
+  /v1/npwp/validate:
+    post:
+      operationId: validateNpwp
+      summary: Validasi format NPWP
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [npwp]
+              properties:
+                npwp: { type: string, examples: ["01.234.567.8-901.000"] }
+      responses:
+        "200":
+          description: Hasil validasi
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/NpwpResult" }
+        "400": { $ref: "#/components/responses/Problem" }
+        "401": { $ref: "#/components/responses/Problem" }
+        "429": { $ref: "#/components/responses/Problem" }
+  /v1/health:
+    get:
+      operationId: health
+      summary: Health check
+      security: []
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string, examples: ["ok"] }
+                  data_version: { type: string }
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  responses:
+    Problem:
+      description: Error (RFC 9457)
+      content:
+        application/problem+json:
+          schema: { $ref: "#/components/schemas/Problem" }
+  schemas:
+    Problem:
+      type: object
+      required: [type, title, status, request_id]
+      properties:
+        type: { type: string, format: uri-reference }
+        title: { type: string }
+        status: { type: integer }
+        detail: { type: string }
+        request_id: { type: string }
+    NikResult:
+      type: object
+      required: [format_valid]
+      properties:
+        format_valid:
+          type: boolean
+          description: Hanya format. Bukan bukti NIK terdaftar.
+        reasons:
+          type: array
+          items: { type: string }
+          description: Alasan jika format_valid=false (mis. invalid_length, invalid_birth_date)
+        region:
+          type: object
+          properties:
+            province_code: { type: string }
+            regency_code: { type: string }
+            district_code: { type: string }
+            province_name: { type: [string, "null"] }
+            regency_name: { type: [string, "null"] }
+            district_name: { type: [string, "null"] }
+        birth_date:
+          type: [string, "null"]
+          format: date
+        birth_year_ambiguous:
+          type: boolean
+          description: true jika YY dapat berarti 19YY atau 20YY
+        birth_year_candidates:
+          type: array
+          items: { type: integer }
+        gender:
+          type: [string, "null"]
+          enum: [male, female, null]
+        serial: { type: string }
+        data_version: { type: string }
+    PhoneResult:
+      type: object
+      required: [format_valid]
+      properties:
+        format_valid: { type: boolean }
+        e164: { type: [string, "null"], examples: ["+6281234567890"] }
+        national: { type: [string, "null"] }
+        type:
+          type: [string, "null"]
+          enum: [mobile, fixed_line, unknown, null]
+        operator_hint:
+          type: [string, "null"]
+          description: Perkiraan dari prefix. TIDAK andal karena nomor bisa pindah operator (MNP).
+    PlateResult:
+      type: object
+      required: [format_valid]
+      properties:
+        format_valid: { type: boolean }
+        region_code: { type: string, examples: ["B"] }
+        region_name: { type: [string, "null"] }
+        number: { type: string }
+        suffix: { type: string }
+        data_version: { type: string }
+    NpwpResult:
+      type: object
+      required: [format_valid]
+      properties:
+        format_valid: { type: boolean }
+        format:
+          type: [string, "null"]
+          enum: [legacy_15, new_16, null]
+        normalized: { type: [string, "null"] }
+        reasons:
+          type: array
+          items: { type: string }

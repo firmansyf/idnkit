@@ -1,0 +1,107 @@
+# idnkit
+
+Nama produk: **idnkit**. Public API + paket npm untuk validasi dan parsing data Indonesia
+(NIK, nomor HP, plat nomor, NPWP). Target pengguna: developer yang butuh validasi format di form/backend.
+
+Penamaan:
+- Paket npm inti (hasil ekstrak `core/`): `idnkit`
+- Repo API hosted: `idnkit-api`
+- Status: nama npm `idnkit` tersedia saat dicek (24 Nov 2026) tetapi BELUM didaftarkan. Domain, GitHub handle, dan merek dagang belum dicek.
+
+## Prinsip produk (jangan dilanggar)
+
+- Hanya validasi FORMAT dan parsing struktur. Bukan verifikasi identitas. Jangan pernah mengklaim
+  bahwa NIK/NPWP "terdaftar" atau "valid secara resmi" — gunakan istilah `format_valid`.
+- Jangan simpan atau log payload (NIK, nomor HP, dsb). Log hanya: request_id, endpoint, status, latency, api_key_id.
+- Semua endpoint data sensitif memakai POST + JSON body. Jangan terima data sensitif lewat query string/path.
+- Stateless untuk pemrosesan. Database hanya untuk API key dan metering pemakaian.
+
+## Stack
+
+- Runtime: Node.js (LTS) + TypeScript strict
+- Framework: Hono + @hono/zod-openapi (spec dihasilkan dari skema Zod; `openapi.yaml` jadi acuan awal kontrak)
+- Validasi: Zod
+- DB: PostgreSQL + Prisma (hanya api_keys & usage)
+- Phone: libphonenumber-js (jangan tulis ulang logika parsing nomor)
+- Test: Vitest
+- Infra: Docker + docker-compose, GitHub Actions (lint, typecheck, test, build)
+
+## Struktur yang diinginkan
+
+```
+src/
+  app.ts                 # Hono app, middleware, routes
+  server.ts              # entrypoint
+  core/                  # logika murni, TANPA dependensi HTTP/DB (nanti diekstrak jadi paket npm)
+    nik.ts
+    phone.ts
+    plate.ts
+    npwp.ts
+  data/                  # data versi (JSON) — kode wilayah, kode plat
+  routes/                # handler tipis, memanggil core/
+  middleware/            # auth api key, rate limit, request-id, error handler
+  lib/errors.ts          # format error RFC 9457 (Problem Details)
+tests/
+```
+
+Aturan: `core/` harus fungsi murni dan 100% teruji. Route hanya validasi input -> panggil core -> format output.
+
+## Konvensi API
+
+- Prefix `/v1`. Auth: header `Authorization: Bearer <api_key>`. API key disimpan sebagai hash.
+- Error: `application/problem+json` (RFC 9457) dengan field `type`, `title`, `status`, `detail`, `request_id`.
+- Rate limit: header `X-RateLimit-Limit`, `X-RateLimit-Remaining`, `Retry-After`.
+- Batasi ukuran body (mis. 10 KB).
+- CORS eksplisit, bukan `*` default.
+
+## Aturan domain (verifikasi sebelum implementasi, jangan asumsikan)
+
+- NIK: 16 digit = 6 digit wilayah (PPKKCC) + 6 digit tanggal lahir DDMMYY + 4 digit urut.
+  Untuk perempuan, hari lahir ditambah 40 (DD 41-71). Tangani tahun kabisat dan pivot abad
+  (YY ambigu 1900/2000 -> kembalikan kandidat/`birth_year_ambiguous`, jangan menebak diam-diam).
+- NPWP: format berubah (15 digit lama vs 16 digit baru). Cek regulasi DJP terbaru sebelum menulis aturan,
+  dan tulis sumbernya di komentar kode.
+- Nomor HP: operator dari prefix TIDAK andal (MNP). Jika ditampilkan, beri field `operator_hint` + catatan, bukan fakta.
+- Data wilayah/plat: simpan sebagai file versi di `src/data/` dengan metadata `version` dan `source`.
+
+## Urutan pengerjaan
+
+1. Setup proyek (Hono, TS strict, Vitest, ESLint, Docker, CI).
+2. `core/nik.ts` + test lengkap (edge case: 29 Feb, hari 41-71, tanggal mustahil, panjang salah, non-digit).
+3. Route `POST /v1/nik/parse` + error handler + request-id.
+4. Middleware API key + rate limit + metering.
+5. phone -> plate -> npwp (masing-masing core + test + route).
+6. Generate OpenAPI dari Zod, cocokkan dengan `openapi.yaml`, dokumentasi (Scalar).
+7. Ekstrak `core/` jadi paket npm terpisah.
+
+## Definition of done per endpoint
+
+- Unit test untuk semua edge case, `pnpm test` hijau
+- Typecheck & lint bersih
+- Tercatat di OpenAPI, ada contoh request/response
+- Dipastikan tidak ada payload yang ter-log
+
+## Perintah
+
+Package manager: pnpm 11 (dikunci via `packageManager`), Node 24 (`.nvmrc`).
+
+```bash
+pnpm install              # pasang dependensi
+pnpm dev                  # dev server dengan watch (tsx), default http://localhost:3000
+pnpm test                 # Vitest sekali jalan
+pnpm test:watch           # Vitest mode watch
+pnpm test:coverage        # coverage (v8)
+pnpm lint                 # ESLint (typescript-eslint strictTypeChecked)
+pnpm typecheck            # tsc --noEmit
+pnpm build                # kompilasi ke dist/ (tsconfig.build.json)
+pnpm start                # jalankan dist/server.js
+
+docker build -t idnkit-api .
+docker run --rm -p 3000:3000 idnkit-api
+```
+
+Catatan setup:
+- TypeScript dipin ke 6.0.x karena typescript-eslint 8.x belum mendukung TS 7.
+- `esbuild` diizinkan menjalankan build script lewat `allowBuilds` di `pnpm-workspace.yaml` (dibutuhkan tsx/vitest).
+- ESLint melarang `core/` mengimpor hono/prisma/`node:*`, dan melarang `console.log` (hanya `warn`/`error`).
+- `docker-compose.yml` (app + PostgreSQL) belum ada; ditambahkan di langkah 4 saat DB dibutuhkan.
