@@ -3,7 +3,7 @@ import { createApp } from "../src/app.js";
 
 describe("GET /v1/health", () => {
   it("returns ok", async () => {
-    const res = await createApp().request("/v1/health");
+    const res = await createApp({ log: () => undefined }).request("/v1/health");
     expect(res.status).toBe(200);
     expect(await res.json()).toEqual({ status: "ok" });
   });

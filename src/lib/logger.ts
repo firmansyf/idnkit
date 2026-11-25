@@ -1,0 +1,29 @@
+/**
+ * Log terstruktur dengan daftar field yang DIBATASI tipe. Sengaja tidak ada field bebas
+ * (message, body, query, dsb.) agar payload tidak mungkin ikut ter-log.
+ * Field yang diizinkan (CLAUDE.md): request_id, endpoint, status, latency, api_key_id.
+ */
+export type LogEntry =
+  | {
+      event: "request";
+      request_id: string;
+      method: string;
+      /** Pola route (mis. "/v1/nik/parse"), bukan URL mentah — URL bisa memuat query string. */
+      endpoint: string;
+      status: number;
+      latency_ms: number;
+      api_key_id?: string;
+    }
+  | {
+      event: "unhandled_error";
+      request_id: string;
+      endpoint: string;
+      /** Hanya nama kelas error. Pesan/stack bisa memuat data input, jadi tidak dicatat. */
+      error_name: string;
+    };
+
+export type LogFn = (entry: LogEntry) => void;
+
+export const stdoutLog: LogFn = (entry) => {
+  process.stdout.write(`${JSON.stringify({ time: new Date().toISOString(), ...entry })}\n`);
+};

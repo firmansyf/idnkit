@@ -9,12 +9,12 @@ NIK, nomor HP, plat nomor kendaraan, dan NPWP.
 
 ## Status
 
-Tahap awal (v0.1.0). Kerangka proyek sudah siap; endpoint validasi belum diimplementasikan.
+Tahap awal (v0.1.0). Parsing NIK sudah tersedia (tanpa nama wilayah dan tanpa auth); endpoint lain menyusul.
 
 | Endpoint                   | Status       |
 | -------------------------- | ------------ |
 | `GET  /v1/health`          | ✅ tersedia  |
-| `POST /v1/nik/parse`       | 🚧 rencana   |
+| `POST /v1/nik/parse`       | ✅ tersedia  |
 | `POST /v1/phone/normalize` | 🚧 rencana   |
 | `POST /v1/plate/parse`     | 🚧 rencana   |
 | `POST /v1/npwp/validate`   | 🚧 rencana   |
