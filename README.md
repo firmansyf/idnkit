@@ -9,14 +9,14 @@ NIK, nomor HP, plat nomor kendaraan, dan NPWP.
 
 ## Status
 
-Tahap awal (v0.1.0). Parsing NIK dan normalisasi nomor HP sudah tersedia (perlu API key); plat dan NPWP menyusul.
+Tahap awal (v0.1.0). Parsing NIK, nomor HP, dan plat nomor sudah tersedia (perlu API key); NPWP menyusul.
 
 | Endpoint                   | Status       |
 | -------------------------- | ------------ |
 | `GET  /v1/health`          | ✅ tersedia  |
 | `POST /v1/nik/parse`       | ✅ tersedia  |
 | `POST /v1/phone/normalize` | ✅ tersedia  |
-| `POST /v1/plate/parse`     | 🚧 rencana   |
+| `POST /v1/plate/parse`     | ✅ tersedia  |
 | `POST /v1/npwp/validate`   | 🚧 rencana   |
 
 Kontrak API awal ada di [`openapi.yaml`](./openapi.yaml).

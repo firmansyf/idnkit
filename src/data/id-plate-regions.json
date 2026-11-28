@@ -1,0 +1,244 @@
+{
+  "version": "2026-11-28",
+  "source": [
+    "Peraturan Kepolisian Negara Republik Indonesia Nomor 7 Tahun 2021 tentang Registrasi dan Identifikasi Kendaraan Bermotor, Lampiran huruf A (kode wilayah) dan B (kode registrasi)",
+    "https://peraturan.bpk.go.id/Download/219644/Perpol%20No.%207%20th%202021%20ttg%20regident_lampiran.pdf"
+  ],
+  "note": "Kode wilayah menunjukkan tempat registrasi kendaraan, bukan domisili pemilik saat ini. Tabel mengikuti Perpol 7/2021 (34 provinsi); provinsi hasil pemekaran Papua 2022 belum tercantum di sumber. 'area' adalah ringkasan lingkup wilayah dari lampiran.",
+  "special_codes": {
+    "RI": "Kendaraan dinas Presiden, Wakil Presiden, Ketua Lembaga Tinggi Negara, pejabat setingkat menteri",
+    "CD": "Korps diplomatik",
+    "CC": "Korps konsulat",
+    "CH": "Konsul kehormatan"
+  },
+  "regions": {
+    "BL": {
+      "province": "Aceh",
+      "area": "Aceh"
+    },
+    "BK": {
+      "province": "Sumatera Utara",
+      "area": "Medan, Deli Serdang, Binjai, Langkat, Tebing Tinggi, Pematang Siantar, Asahan"
+    },
+    "BB": {
+      "province": "Sumatera Utara",
+      "area": "Sibolga, Tapanuli, Padang Sidempuan, Dairi, Nias, Samosir"
+    },
+    "BA": {
+      "province": "Sumatera Barat",
+      "area": "Sumatera Barat"
+    },
+    "BM": {
+      "province": "Riau",
+      "area": "Riau"
+    },
+    "BP": {
+      "province": "Kepulauan Riau",
+      "area": "Kepulauan Riau"
+    },
+    "BG": {
+      "province": "Sumatera Selatan",
+      "area": "Sumatera Selatan"
+    },
+    "BN": {
+      "province": "Kepulauan Bangka Belitung",
+      "area": "Bangka Belitung"
+    },
+    "BE": {
+      "province": "Lampung",
+      "area": "Lampung"
+    },
+    "BD": {
+      "province": "Bengkulu",
+      "area": "Bengkulu"
+    },
+    "BH": {
+      "province": "Jambi",
+      "area": "Jambi"
+    },
+    "B": {
+      "province": "DKI Jakarta",
+      "area": "Jakarta, Kepulauan Seribu, Depok, Bekasi, Tangerang, Tangerang Selatan"
+    },
+    "A": {
+      "province": "Banten",
+      "area": "Serang, Cilegon, Pandeglang, Lebak, Kab. Tangerang"
+    },
+    "D": {
+      "province": "Jawa Barat",
+      "area": "Bandung, Cimahi, Bandung Barat"
+    },
+    "F": {
+      "province": "Jawa Barat",
+      "area": "Bogor, Sukabumi, Cianjur"
+    },
+    "T": {
+      "province": "Jawa Barat",
+      "area": "Purwakarta, Karawang, Subang"
+    },
+    "E": {
+      "province": "Jawa Barat",
+      "area": "Cirebon, Indramayu, Majalengka, Kuningan"
+    },
+    "Z": {
+      "province": "Jawa Barat",
+      "area": "Garut, Sumedang, Tasikmalaya, Ciamis, Banjar, Pangandaran"
+    },
+    "H": {
+      "province": "Jawa Tengah",
+      "area": "Semarang, Salatiga, Kendal, Demak"
+    },
+    "G": {
+      "province": "Jawa Tengah",
+      "area": "Pekalongan, Tegal, Brebes, Batang, Pemalang"
+    },
+    "K": {
+      "province": "Jawa Tengah",
+      "area": "Pati, Kudus, Jepara, Rembang, Blora, Grobogan"
+    },
+    "R": {
+      "province": "Jawa Tengah",
+      "area": "Banyumas, Cilacap, Purbalingga, Banjarnegara"
+    },
+    "AA": {
+      "province": "Jawa Tengah",
+      "area": "Magelang, Purworejo, Kebumen, Temanggung, Wonosobo"
+    },
+    "AD": {
+      "province": "Jawa Tengah",
+      "area": "Surakarta, Sukoharjo, Boyolali, Sragen, Karanganyar, Wonogiri, Klaten"
+    },
+    "AB": {
+      "province": "DI Yogyakarta",
+      "area": "Yogyakarta, Bantul, Gunung Kidul, Sleman, Kulon Progo"
+    },
+    "L": {
+      "province": "Jawa Timur",
+      "area": "Surabaya"
+    },
+    "W": {
+      "province": "Jawa Timur",
+      "area": "Gresik, Sidoarjo, Mojokerto, Jombang"
+    },
+    "N": {
+      "province": "Jawa Timur",
+      "area": "Malang, Probolinggo, Pasuruan, Lumajang"
+    },
+    "P": {
+      "province": "Jawa Timur",
+      "area": "Besuki, Situbondo, Bondowoso, Jember, Banyuwangi"
+    },
+    "AG": {
+      "province": "Jawa Timur",
+      "area": "Kediri, Blitar, Tulungagung, Nganjuk, Trenggalek"
+    },
+    "AE": {
+      "province": "Jawa Timur",
+      "area": "Madiun, Ngawi, Magetan, Ponorogo, Pacitan"
+    },
+    "S": {
+      "province": "Jawa Timur",
+      "area": "Bojonegoro, Tuban, Lamongan"
+    },
+    "M": {
+      "province": "Jawa Timur",
+      "area": "Madura: Pamekasan, Bangkalan, Sampang, Sumenep"
+    },
+    "DK": {
+      "province": "Bali",
+      "area": "Bali"
+    },
+    "DR": {
+      "province": "Nusa Tenggara Barat",
+      "area": "Lombok: Mataram, Lombok Barat, Lombok Tengah, Lombok Timur, Lombok Utara"
+    },
+    "EA": {
+      "province": "Nusa Tenggara Barat",
+      "area": "Sumbawa: Bima, Sumbawa, Sumbawa Barat, Dompu"
+    },
+    "DH": {
+      "province": "Nusa Tenggara Timur",
+      "area": "Timor: Kupang, Timor Tengah Selatan, Timor Tengah Utara, Belu, Sabu Raijua, Rote Ndao, Malaka"
+    },
+    "EB": {
+      "province": "Nusa Tenggara Timur",
+      "area": "Flores dan Alor: Ende, Sikka, Flores Timur, Ngada, Manggarai, Alor, Lembata, Nagekeo"
+    },
+    "ED": {
+      "province": "Nusa Tenggara Timur",
+      "area": "Sumba"
+    },
+    "KB": {
+      "province": "Kalimantan Barat",
+      "area": "Kalimantan Barat"
+    },
+    "DA": {
+      "province": "Kalimantan Selatan",
+      "area": "Kalimantan Selatan"
+    },
+    "KH": {
+      "province": "Kalimantan Tengah",
+      "area": "Kalimantan Tengah"
+    },
+    "KT": {
+      "province": "Kalimantan Timur",
+      "area": "Kalimantan Timur"
+    },
+    "KU": {
+      "province": "Kalimantan Utara",
+      "area": "Kalimantan Utara"
+    },
+    "DB": {
+      "province": "Sulawesi Utara",
+      "area": "Manado, Kotamobagu, Bitung, Tomohon, Bolaang Mongondow, Minahasa"
+    },
+    "DL": {
+      "province": "Sulawesi Utara",
+      "area": "Kepulauan Sangihe, Talaud, Siau Tagulandang Biaro"
+    },
+    "DM": {
+      "province": "Gorontalo",
+      "area": "Gorontalo"
+    },
+    "DN": {
+      "province": "Sulawesi Tengah",
+      "area": "Sulawesi Tengah"
+    },
+    "DD": {
+      "province": "Sulawesi Selatan",
+      "area": "Makassar, Gowa, Takalar, Maros, Pangkajene, Bantaeng, Jeneponto, Bulukumba, Selayar"
+    },
+    "DP": {
+      "province": "Sulawesi Selatan",
+      "area": "Parepare, Barru, Sidrap, Pinrang, Palopo, Luwu, Tana Toraja, Enrekang"
+    },
+    "DW": {
+      "province": "Sulawesi Selatan",
+      "area": "Bone, Wajo, Soppeng, Sinjai"
+    },
+    "DC": {
+      "province": "Sulawesi Barat",
+      "area": "Sulawesi Barat"
+    },
+    "DT": {
+      "province": "Sulawesi Tenggara",
+      "area": "Sulawesi Tenggara"
+    },
+    "DE": {
+      "province": "Maluku",
+      "area": "Maluku"
+    },
+    "DG": {
+      "province": "Maluku Utara",
+      "area": "Maluku Utara"
+    },
+    "PA": {
+      "province": "Papua",
+      "area": "Papua"
+    },
+    "PB": {
+      "province": "Papua Barat",
+      "area": "Papua Barat"
+    }
+  }
+}
