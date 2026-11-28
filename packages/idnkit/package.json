@@ -51,7 +51,7 @@
   "scripts": {
     "build": "rm -rf dist && tsc -p tsconfig.build.json",
     "prepack": "pnpm build",
-    "lint:package": "publint && attw --pack . --ignore-rules cjs-resolves-to-esm"
+    "lint:package": "pnpm build && publint && attw --pack . --ignore-rules cjs-resolves-to-esm"
   },
   "dependencies": {
     "libphonenumber-js": "1.13.17"
