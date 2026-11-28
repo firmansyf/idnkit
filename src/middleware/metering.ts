@@ -1,5 +1,5 @@
 import type { MiddlewareHandler } from "hono";
-import { routePath } from "hono/route";
+import { endpointOf } from "../lib/endpoint.js";
 import type { StatusClass, UsageStore } from "../lib/api-keys.js";
 import type { LogFn } from "../lib/logger.js";
 
@@ -20,7 +20,7 @@ export function metering(store: UsageStore, now: () => Date, log: LogFn): Middle
       .increment({
         apiKeyId: apiKey.id,
         day: now().toISOString().slice(0, 10),
-        endpoint: routePath(c, -1),
+        endpoint: endpointOf(c),
         statusClass: statusClass(c.res.status),
       })
       .catch((err: unknown) => {

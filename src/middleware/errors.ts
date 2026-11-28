@@ -1,6 +1,6 @@
 import type { Context, ErrorHandler, MiddlewareHandler, NotFoundHandler } from "hono";
 import { HTTPException } from "hono/http-exception";
-import { routePath } from "hono/route";
+import { endpointOf } from "../lib/endpoint.js";
 import type { ZodError } from "zod";
 import { PROBLEMS, problem } from "../lib/errors.js";
 import type { LogFn } from "../lib/logger.js";
@@ -45,7 +45,7 @@ export function errorHandler(log: LogFn): ErrorHandler {
     log({
       event: "unhandled_error",
       request_id: c.get("requestId"),
-      endpoint: routePath(c, -1),
+      endpoint: endpointOf(c),
       error_name: err.name,
     });
     return problem(c, PROBLEMS.internal);
