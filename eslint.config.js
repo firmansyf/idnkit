@@ -4,7 +4,7 @@ import globals from "globals";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
-  { ignores: ["dist/", "coverage/", "node_modules/", "src/db/generated/"] },
+  { ignores: ["**/dist/", "coverage/", "**/node_modules/", "src/db/generated/"] },
   js.configs.recommended,
   ...tseslint.configs.strictTypeChecked,
   ...tseslint.configs.stylisticTypeChecked,
@@ -23,16 +23,17 @@ export default tseslint.config(
     },
   },
   {
-    files: ["src/core/**/*.ts"],
+    // Paket npm idnkit harus murni: tanpa HTTP/DB/Node API.
+    files: ["packages/idnkit/src/**/*.ts"],
     rules: {
       // core/ harus murni: tanpa HTTP/DB.
       "no-restricted-imports": [
         "error",
         {
           patterns: [
-            { group: ["hono", "hono/*", "@hono/*"], message: "core/ tidak boleh bergantung pada HTTP." },
-            { group: ["@prisma/*", "prisma"], message: "core/ tidak boleh bergantung pada DB." },
-            { group: ["node:*"], message: "core/ harus portabel (akan diekstrak jadi paket npm)." },
+            { group: ["hono", "hono/*", "@hono/*"], message: "idnkit tidak boleh bergantung pada HTTP." },
+            { group: ["@prisma/*", "prisma"], message: "idnkit tidak boleh bergantung pada DB." },
+            { group: ["node:*"], message: "idnkit harus portabel (paket npm)." },
           ],
         },
       ],

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseNik, type NikParseResult } from "../../src/core/nik.js";
+import { parseNik, type NikParseResult } from "../src/nik.js";
 
 // Tanggal acuan tetap agar hasil deterministik.
 const REF = new Date("2026-11-26T00:00:00Z");

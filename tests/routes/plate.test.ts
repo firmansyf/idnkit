@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { PLATE_DATA_VERSION } from "../../src/core/plate.js";
+import { PLATE_DATA_VERSION } from "idnkit";
 import { expectProblem, setupApp } from "../helpers/app.js";
 
 const post = (ctx: ReturnType<typeof setupApp>, body: unknown) =>

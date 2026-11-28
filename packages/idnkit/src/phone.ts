@@ -9,7 +9,7 @@
  * jadi jangan dipakai sebagai fakta (mis. untuk routing SMS atau penagihan).
  */
 import { parsePhoneNumberFromString, type PhoneNumberType } from "libphonenumber-js/max";
-import prefixData from "../data/id-mobile-prefixes.json" with { type: "json" };
+import prefixData from "./data/id-mobile-prefixes.json" with { type: "json" };
 
 export type PhoneReason = "not_a_phone_number" | "not_indonesian" | "invalid_number" | "has_extension";
 

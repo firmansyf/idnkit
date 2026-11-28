@@ -225,9 +225,9 @@ importers:
       hono:
         specifier: ^4.13.21
         version: 4.13.21
-      libphonenumber-js:
-        specifier: 1.13.17
-        version: 1.13.17
+      idnkit:
+        specifier: workspace:*
+        version: link:packages/idnkit
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -265,6 +265,12 @@ importers:
       yaml:
         specifier: 2.9.1
         version: 2.9.1
+
+  packages/idnkit:
+    dependencies:
+      libphonenumber-js:
+        specifier: 1.13.17
+        version: 1.13.17
 
 packages:
 

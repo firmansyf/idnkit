@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { OPERATOR_HINT_NOTE } from "../../src/core/phone.js";
+import { OPERATOR_HINT_NOTE } from "idnkit";
 import { expectProblem, setupApp } from "../helpers/app.js";
 
 const PHONE = "0812-3456-7890";

@@ -15,7 +15,7 @@
  * berbeda (mis. kode negara) dan belum didukung: dikembalikan sebagai
  * `special_plate_unsupported`, bukan dianggap salah format.
  */
-import plateData from "../data/id-plate-regions.json" with { type: "json" };
+import plateData from "./data/id-plate-regions.json" with { type: "json" };
 
 export type PlateReason =
   | "invalid_format"

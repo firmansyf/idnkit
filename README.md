@@ -22,6 +22,11 @@ Tahap awal (v0.1.0). Semua endpoint (NIK, nomor HP, plat nomor, NPWP) sudah ters
 Kontrak API ada di [`openapi.yaml`](./openapi.yaml), dihasilkan dari skema Zod (`pnpm openapi:generate`).
 Saat server berjalan, dokumentasi interaktif ada di `/docs` dan spesifikasi JSON di `/openapi.json`.
 
+## Paket npm
+
+Logika validasi juga tersedia sebagai paket npm [`idnkit`](./packages/idnkit) (MIT, belum dipublikasikan),
+tanpa HTTP atau database. Repo ini adalah monorepo pnpm: `packages/idnkit` (paket) dan `src/` (API).
+
 ## Prinsip
 
 - **Privasi:** payload (NIK, nomor HP, dsb.) tidak disimpan dan tidak di-log.
@@ -66,12 +71,11 @@ docker run --rm -p 3000:3000 idnkit-api
 ## Struktur
 
 ```
+packages/idnkit/  # paket npm: logika murni + data berversi
 src/
   app.ts        # Hono app, middleware, routes
   server.ts     # entrypoint
-  core/         # logika murni tanpa HTTP/DB (akan diekstrak jadi paket npm)
-  data/         # data berversi (kode wilayah, kode plat)
-  routes/       # handler tipis yang memanggil core/
+  routes/       # handler tipis yang memanggil paket idnkit
   middleware/   # auth, rate limit, request-id, error handler
   lib/          # utilitas bersama (format error, dsb.)
 tests/

@@ -41,6 +41,8 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm test:coverage
       - run: pnpm build
+      - name: Cek paket npm idnkit bisa di-pack
+        run: pnpm --filter idnkit pack --pack-destination "$RUNNER_TEMP"
 
   docker:
     runs-on: ubuntu-latest

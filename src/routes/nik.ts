@@ -1,5 +1,5 @@
 import { OpenAPIHono, createRoute, z } from "@hono/zod-openapi";
-import { parseNik, type NikParseResult } from "../core/nik.js";
+import { parseNik, type NikParseResult } from "idnkit";
 import { requireJson, validationHook } from "../middleware/errors.js";
 import { COMMON_ERROR_RESPONSES, okResponse } from "./shared.js";
 

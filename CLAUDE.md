@@ -29,22 +29,27 @@ Penamaan:
 ## Struktur yang diinginkan
 
 ```
-src/
+packages/
+  idnkit/                # paket npm `idnkit` (hasil ekstrak core/, langkah 7) — logika murni, TANPA HTTP/DB
+    src/
+      index.ts           # API publik paket
+      nik.ts phone.ts plate.ts npwp.ts
+      data/              # data versi (JSON) — kode plat, prefix operator
+    tests/
+src/                     # API hosted `idnkit-api`
   app.ts                 # Hono app, middleware, routes
   server.ts              # entrypoint
-  core/                  # logika murni, TANPA dependensi HTTP/DB (nanti diekstrak jadi paket npm)
-    nik.ts
-    phone.ts
-    plate.ts
-    npwp.ts
-  data/                  # data versi (JSON) — kode wilayah, kode plat
-  routes/                # handler tipis, memanggil core/
+  openapi.ts             # konfigurasi OpenAPI + /docs
+  routes/                # handler tipis, memanggil paket idnkit
   middleware/            # auth api key, rate limit, request-id, error handler
   lib/errors.ts          # format error RFC 9457 (Problem Details)
+  db/                    # Prisma (api_keys & usage)
 tests/
 ```
 
-Aturan: `core/` harus fungsi murni dan 100% teruji. Route hanya validasi input -> panggil core -> format output.
+Aturan: paket `idnkit` harus fungsi murni dan 100% teruji. Route hanya validasi input -> panggil idnkit -> format output.
+API mengimpor paket sebagai `idnkit` (`workspace:*`). Dev/test/typecheck memakai source TS lewat export condition
+`idnkit-source`; build produksi memakai `packages/idnkit/dist`.
 
 ## Konvensi API
 
@@ -93,7 +98,8 @@ pnpm test:watch           # Vitest mode watch
 pnpm test:coverage        # coverage (v8)
 pnpm lint                 # ESLint (typescript-eslint strictTypeChecked)
 pnpm typecheck            # tsc --noEmit
-pnpm build                # kompilasi ke dist/ (tsconfig.build.json)
+pnpm build                # build paket idnkit lalu API ke dist/
+pnpm build:package        # build paket idnkit saja (packages/idnkit/dist)
 pnpm start                # jalankan dist/server.js (butuh DATABASE_URL)
 pnpm openapi:generate     # tulis ulang openapi.yaml dari skema Zod (wajib setelah ubah skema route)
 
@@ -116,7 +122,9 @@ docker compose run --rm api node dist/cli/api-key.js create <nama>
 Catatan setup:
 - TypeScript dipin ke 6.0.x karena typescript-eslint 8.x belum mendukung TS 7.
 - `esbuild` diizinkan menjalankan build script lewat `allowBuilds` di `pnpm-workspace.yaml` (dibutuhkan tsx/vitest).
-- ESLint melarang `core/` mengimpor hono/prisma/`node:*`, dan melarang `console.log` (hanya `warn`/`error`).
+- ESLint melarang paket `idnkit` mengimpor hono/prisma/`node:*`, dan melarang `console.log` (hanya `warn`/`error`).
+- Paket `idnkit`: lisensi MIT, ESM + `.d.ts`, Node >= 20.10. Belum dipublikasikan ke npm. Cek isi tarball:
+  `pnpm --filter idnkit pack`. `pnpm build` membangun paket dulu, baru API.
 - Prisma 7 (generator `prisma-client` + `@prisma/adapter-pg`). Prisma 8 masih RC saat dipasang.
 - Test integrasi Prisma (`tests/db/`) hanya jalan bila `TEST_DATABASE_URL` di-set; selain itu di-skip.
 - Rate limit fixed window per menit di memori proses: tidak dibagi antar instance.

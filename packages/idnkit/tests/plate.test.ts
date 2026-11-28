@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { parsePlate, PLATE_DATA_VERSION } from "../../src/core/plate.js";
-import plateData from "../../src/data/id-plate-regions.json" with { type: "json" };
+import { parsePlate, PLATE_DATA_VERSION } from "../src/plate.js";
+import plateData from "../src/data/id-plate-regions.json" with { type: "json" };
 
 describe("parsePlate — format valid", () => {
   it("mem-parse contoh openapi.yaml", () => {

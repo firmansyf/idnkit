@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { validateNpwp, type NpwpValidateResult } from "../../src/core/npwp.js";
+import { validateNpwp, type NpwpValidateResult } from "../src/npwp.js";
 
 const REF = new Date("2026-11-26T00:00:00Z");
 const v = (input: string): NpwpValidateResult => validateNpwp(input, { referenceDate: REF });

@@ -1,5 +1,5 @@
 import { OpenAPIHono, createRoute, z } from "@hono/zod-openapi";
-import { validateNpwp, type NpwpValidateResult } from "../core/npwp.js";
+import { validateNpwp, type NpwpValidateResult } from "idnkit";
 import { requireJson, validationHook } from "../middleware/errors.js";
 import { COMMON_ERROR_RESPONSES, okResponse } from "./shared.js";
 

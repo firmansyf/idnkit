@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { normalizePhone, PHONE_DATA_VERSION } from "../../src/core/phone.js";
-import prefixData from "../../src/data/id-mobile-prefixes.json" with { type: "json" };
+import { normalizePhone, PHONE_DATA_VERSION } from "../src/phone.js";
+import prefixData from "../src/data/id-mobile-prefixes.json" with { type: "json" };
 
 const VALID_MOBILE = {
   formatValid: true,

@@ -1,5 +1,5 @@
-node_modules
-dist
+**/node_modules
+**/dist
 coverage
 .git
 .github
@@ -7,3 +7,4 @@ coverage
 .env.*
 *.log
 tests
+packages/*/tests

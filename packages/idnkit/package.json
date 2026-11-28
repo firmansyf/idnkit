@@ -1,0 +1,30 @@
+{
+  "name": "idnkit",
+  "version": "0.1.0",
+  "description": "Validasi dan parsing format data Indonesia: NIK, nomor HP, plat nomor, NPWP. Hanya format, bukan verifikasi identitas.",
+  "keywords": ["indonesia", "nik", "npwp", "phone", "e164", "plat-nomor", "validation", "parser"],
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20.10"
+  },
+  "exports": {
+    ".": {
+      "idnkit-source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": ["dist", "README.md", "LICENSE"],
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "prepack": "pnpm build"
+  },
+  "dependencies": {
+    "libphonenumber-js": "1.13.17"
+  }
+}

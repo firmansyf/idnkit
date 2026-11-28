@@ -20,8 +20,9 @@
     "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,
     "skipLibCheck": true,
+    "customConditions": ["idnkit-source"],
     "outDir": "dist",
     "rootDir": "."
   },
-  "include": ["src", "tests", "vitest.config.ts", "prisma.config.ts", "eslint.config.js"]
+  "include": ["src", "tests", "packages/*/src", "packages/*/tests", "vitest.config.ts", "prisma.config.ts", "eslint.config.js"]
 }
