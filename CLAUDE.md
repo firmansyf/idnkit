@@ -127,6 +127,9 @@ Catatan setup:
   `pnpm --filter idnkit pack`. `pnpm build` membangun paket dulu, baru API.
 - Prisma 7 (generator `prisma-client` + `@prisma/adapter-pg`). Prisma 8 masih RC saat dipasang.
 - Test integrasi Prisma (`tests/db/`) hanya jalan bila `TEST_DATABASE_URL` di-set; selain itu di-skip.
+- Data wilayah NIK: `packages/idnkit/src/data/id-regions.json` (Kepmendagri 300.2.2-2430/2025, via cahyadsn/wilayah, MIT).
+  Perbarui dengan `packages/idnkit/scripts/build-regions.ts` (cara pakai di header script), lalu sesuaikan test jumlah.
+  Kode yang tidak ada di data → nama null, BUKAN format tidak valid (kode NIK = tempat terbit pertama).
 - CORS: env `CORS_ORIGINS` (origin persis, dipisah koma). Kosong = tanpa CORS; `*`/`null` ditolak saat start.
   Dipasang sebelum auth agar preflight tidak 401; tanpa cookie (`credentials: false`).
 - Rate limit fixed window per menit di memori proses: tidak dibagi antar instance.

@@ -1,6 +1,24 @@
 # idnkit
 
-API dan (nanti) paket npm untuk **validasi format dan parsing struktur** data Indonesia:
+<p align="center">
+  <img src="./assets/yf-labs-logo.svg" alt="YF Labs" width="380" />
+</p>
+
+<p align="center">
+  <img src="./assets/icon.svg" alt="YF Labs" width="20" height="20" style="vertical-align: -3px;" />
+  <b>idnkit is under active development by <a href="https://github.com/firmansyf">YF Labs</a></b><br>
+  <sub>Validasi dan parsing format data Indonesia: NIK, nomor HP, plat nomor, NPWP.</sub>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Status-Under%20Development-blue" alt="Status: Under Development" />
+  <img src="https://img.shields.io/badge/Developed%20by-YF%20Labs-indigo" alt="Developed by YF Labs" />
+  <img src="https://img.shields.io/badge/Node.js-%3E%3D24-brightgreen" alt="Node.js >= 24" />
+</p>
+
+---
+
+API dan paket npm untuk **validasi format dan parsing struktur** data Indonesia:
 NIK, nomor HP, plat nomor kendaraan, dan NPWP.
 
 > **Penting:** idnkit hanya memeriksa *format*. idnkit **tidak** memverifikasi identitas dan tidak
@@ -80,3 +98,7 @@ src/
   lib/          # utilitas bersama (format error, dsb.)
 tests/
 ```
+
+## <img src="./assets/icon.svg" alt="YF Labs" width="22" height="22" style="vertical-align: -3px;" /> About YF Labs
+
+idnkit is engineered under **YF Labs** (Research & Developer Tooling) by Yusuf Firmansyah, focused on crafting modern, high-performance developer tools with exceptional developer experience.

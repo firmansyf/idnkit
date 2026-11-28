@@ -1,5 +1,24 @@
 # idnkit
 
+<p align="center">
+  <img src="./assets/yf-labs-logo.svg" alt="YF Labs" width="380" />
+</p>
+
+<p align="center">
+  <img src="./assets/icon.svg" alt="YF Labs" width="20" height="20" style="vertical-align: -3px;" />
+  <b>idnkit is under active development by <a href="https://github.com/firmansyf">YF Labs</a></b><br>
+  <sub>Validasi dan parsing format data Indonesia: NIK, nomor HP, plat nomor, NPWP.</sub>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Status-Under%20Development-blue" alt="Status: Under Development" />
+  <img src="https://img.shields.io/badge/Developed%20by-YF%20Labs-indigo" alt="Developed by YF Labs" />
+  <img src="https://img.shields.io/badge/Node.js-%3E%3D20.10-brightgreen" alt="Node.js >= 20.10" />
+  <img src="https://img.shields.io/badge/License-MIT-yellow" alt="License: MIT" />
+</p>
+
+---
+
 Validasi dan parsing **format** data Indonesia untuk form dan backend: NIK, nomor HP, plat nomor kendaraan, dan NPWP.
 
 > **Penting:** idnkit hanya memeriksa format dan struktur. idnkit **tidak** memverifikasi bahwa
@@ -22,7 +41,11 @@ import { parseNik } from "idnkit";
 parseNik("3171014501900001", { referenceDate: new Date() });
 // {
 //   formatValid: true, reasons: [],
-//   region: { provinceCode: "31", regencyCode: "71", districtCode: "01" },
+//   region: {
+//     provinceCode: "31", regencyCode: "71", districtCode: "01",
+//     provinceName: "Daerah Khusus Ibukota Jakarta",
+//     regencyName: "Kota Administrasi Jakarta Pusat", districtName: "Gambir"
+//   },
 //   birthDate: "1990-01-05", birthYearAmbiguous: false, birthYearCandidates: [1990],
 //   gender: "female", serial: "0001"
 // }
@@ -32,6 +55,10 @@ parseNik("3171014501900001", { referenceDate: new Date() });
 - Tahun dua digit tidak ditebak: jika `19YY` dan `20YY` sama-sama mungkin, `birthYearAmbiguous`
   bernilai `true`, `birthDate` bernilai `null`, dan kedua kandidat dikembalikan.
 - `referenceDate` wajib agar hasilnya deterministik (dipakai untuk menyingkirkan tanggal di masa depan).
+- Nama wilayah dari data Kepmendagri No. 300.2.2-2430 Tahun 2025 (38 provinsi, 514 kab/kota,
+  7.285 kecamatan; lihat `REGION_DATA_VERSION`). Kode NIK adalah tempat NIK **pertama kali**
+  diterbitkan, jadi NIK lama dari wilayah yang sudah dimekarkan bisa memakai kode yang kini tidak
+  ada: namanya `null`, tetapi `formatValid` tidak terpengaruh.
 
 ## Nomor HP
 
@@ -73,6 +100,14 @@ Mengikuti PMK 112/PMK.03/2022 jo. PMK 136/2023: NPWP 16 digit adalah NIK (orang 
 atau `0` + NPWP 15 digit. Check digit tidak divalidasi (algoritmanya tidak dipublikasikan DJP), dan
 NPWP 15 digit tidak dikonversi ke 16 digit (hasilnya tidak bisa dipastikan dari nomornya saja).
 
+## <img src="./assets/icon.svg" alt="YF Labs" width="22" height="22" style="vertical-align: -3px;" /> About YF Labs
+
+idnkit is engineered under **YF Labs** (Research & Developer Tooling) by Yusuf Firmansyah, focused on crafting modern, high-performance developer tools with exceptional developer experience.
+
 ## Lisensi
 
-MIT
+MIT License
+
+Copyright (c) 2026 Yusuf Firmansyah
+
+Lihat `LICENSE` untuk teks lengkap, dan `THIRD_PARTY_NOTICES.md` untuk lisensi data pihak ketiga.

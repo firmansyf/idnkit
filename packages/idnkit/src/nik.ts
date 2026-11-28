@@ -12,9 +12,18 @@
  *   - MM, YY   : bulan dan dua digit terakhir tahun lahir
  *   - SSSS     : nomor urut, dimulai dari 0001
  *
- * Kode wilayah belum dicocokkan ke daftar resmi; hanya dicek bukan "00".
- * Pencocokan nama wilayah menunggu dataset berversi di src/data/.
+ * Nama wilayah diambil dari data Kepmendagri berversi (src/data/id-regions.json). Kode yang tidak
+ * ada di data TIDAK membuat format tidak valid: kode NIK adalah tempat penerbitan pertama, dan
+ * NIK lama dari wilayah yang sudah dimekarkan bisa memakai kode yang kini tidak ada (nama → null).
+ * Struktur kode hanya dicek bukan "00".
  */
+import regionData from "./data/id-regions.json" with { type: "json" };
+
+const PROVINCES: Readonly<Record<string, string | undefined>> = regionData.provinces;
+const REGENCIES: Readonly<Record<string, string | undefined>> = regionData.regencies;
+const DISTRICTS: Readonly<Record<string, string | undefined>> = regionData.districts;
+
+export const REGION_DATA_VERSION: string = regionData.version;
 
 export type NikReason =
   | "invalid_characters"
@@ -29,6 +38,10 @@ export interface NikRegion {
   provinceCode: string;
   regencyCode: string;
   districtCode: string;
+  /** Nama menurut data wilayah terkini; null jika kode tidak ada di data. */
+  provinceName: string | null;
+  regencyName: string | null;
+  districtName: string | null;
 }
 
 export interface NikParseResult {
@@ -81,6 +94,9 @@ export function parseNik(input: string, options: ParseNikOptions): NikParseResul
     provinceCode: nik.slice(0, 2),
     regencyCode: nik.slice(2, 4),
     districtCode: nik.slice(4, 6),
+    provinceName: PROVINCES[nik.slice(0, 2)] ?? null,
+    regencyName: REGENCIES[nik.slice(0, 4)] ?? null,
+    districtName: DISTRICTS[nik.slice(0, 6)] ?? null,
   };
   const rawDay = Number(nik.slice(6, 8));
   const month = Number(nik.slice(8, 10));

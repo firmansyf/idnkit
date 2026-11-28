@@ -3,7 +3,7 @@
  *
  * Hanya struktur/format. Bukan verifikasi identitas; tidak terhubung ke Dukcapil, DJP, atau Polri.
  */
-export { parseNik } from "./nik.js";
+export { parseNik, REGION_DATA_VERSION } from "./nik.js";
 export type { Gender, NikParseResult, NikReason, NikRegion, ParseNikOptions } from "./nik.js";
 
 export { normalizePhone, OPERATOR_HINT_NOTE, PHONE_DATA_VERSION } from "./phone.js";

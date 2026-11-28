@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { REGION_DATA_VERSION } from "idnkit";
 import { MAX_BODY_BYTES } from "../../src/app.js";
 import type { LogEntry } from "../../src/lib/logger.js";
 import { expectProblem, setupApp } from "../helpers/app.js";
@@ -27,15 +28,25 @@ describe("POST /v1/nik/parse — sukses", () => {
         province_code: "31",
         regency_code: "71",
         district_code: "01",
-        province_name: null,
-        regency_name: null,
-        district_name: null,
+        province_name: "Daerah Khusus Ibukota Jakarta",
+        regency_name: "Kota Administrasi Jakarta Pusat",
+        district_name: "Gambir",
       },
       birth_date: "1990-01-05",
       birth_year_ambiguous: false,
       birth_year_candidates: [1990],
       gender: "female",
       serial: "0001",
+      data_version: REGION_DATA_VERSION,
+    });
+  });
+
+  it("kode wilayah lama (sebelum pemekaran) → nama null, format tetap valid", async () => {
+    const { post } = setup();
+    const body = (await (await post(JSON.stringify({ nik: "9101011508900001" }))).json()) as Record<string, unknown>;
+    expect(body).toMatchObject({
+      format_valid: true,
+      region: { province_code: "91", province_name: "Papua", regency_name: null, district_name: null },
     });
   });
 
@@ -73,6 +84,7 @@ describe("POST /v1/nik/parse — sukses", () => {
       birth_year_ambiguous: false,
       birth_year_candidates: [],
       gender: null,
+      data_version: REGION_DATA_VERSION,
     });
   });
 

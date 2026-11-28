@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { parseNik, type NikParseResult } from "../src/nik.js";
+import { parseNik, REGION_DATA_VERSION, type NikParseResult } from "../src/nik.js";
+import regionData from "../src/data/id-regions.json" with { type: "json" };
 
 // Tanggal acuan tetap agar hasil deterministik.
 const REF = new Date("2026-11-26T00:00:00Z");
@@ -13,7 +14,14 @@ describe("parseNik — struktur valid", () => {
     expect(parse(nik("150890"))).toEqual({
       formatValid: true,
       reasons: [],
-      region: { provinceCode: "31", regencyCode: "71", districtCode: "01" },
+      region: {
+        provinceCode: "31",
+        regencyCode: "71",
+        districtCode: "01",
+        provinceName: "Daerah Khusus Ibukota Jakarta",
+        regencyName: "Kota Administrasi Jakarta Pusat",
+        districtName: "Gambir",
+      },
       birthDate: "1990-08-15",
       birthYearAmbiguous: false,
       birthYearCandidates: [1990],
@@ -83,7 +91,7 @@ describe("parseNik — tanggal mustahil", () => {
 
   it("tanggal mustahil tetap mengembalikan wilayah, gender, dan nomor urut", () => {
     const r = parse(nik("710490", "327301", "0042"));
-    expect(r.region).toEqual({ provinceCode: "32", regencyCode: "73", districtCode: "01" });
+    expect(r.region).toMatchObject({ provinceCode: "32", regencyCode: "73", districtCode: "01" });
     expect(r.gender).toBe("female");
     expect(r.serial).toBe("0042");
   });
@@ -250,5 +258,65 @@ describe("parseNik — kode wilayah & nomor urut", () => {
       "invalid_serial",
       "invalid_birth_date",
     ]);
+  });
+});
+
+describe("parseNik — nama wilayah (Kepmendagri)", () => {
+  it("kode lengkap dikenal → nama provinsi, kab/kota, kecamatan", () => {
+    expect(parse(nik("150890", "327301")).region).toEqual({
+      provinceCode: "32",
+      regencyCode: "73",
+      districtCode: "01",
+      provinceName: "Jawa Barat",
+      regencyName: "Kota Bandung",
+      districtName: "Sukasari",
+    });
+  });
+
+  it("kecamatan tidak dikenal → hanya nama kecamatan null, format tetap valid", () => {
+    const r = parse(nik("150890", "327399"));
+    expect(r.formatValid).toBe(true);
+    expect(r.region).toMatchObject({ provinceName: "Jawa Barat", regencyName: "Kota Bandung", districtName: null });
+  });
+
+  it("kode lama sebelum pemekaran (Merauke 91.01 → kini 93.01) tetap format valid, nama kab null", () => {
+    const r = parse(nik("150890", "910101"));
+    expect(r.formatValid).toBe(true);
+    expect(r.reasons).toEqual([]);
+    expect(r.region).toMatchObject({ provinceName: "Papua", regencyName: null, districtName: null });
+    expect(parse(nik("150890", "930101")).region?.regencyName).toBe("Kabupaten Merauke");
+  });
+
+  it("provinsi tidak dikenal → semua nama null, format tetap valid", () => {
+    const r = parse(nik("150890", "991101"));
+    expect(r.formatValid).toBe(true);
+    expect(r.region).toMatchObject({ provinceName: null, regencyName: null, districtName: null });
+  });
+
+  it("kode 00 tetap invalid_region_code dan tanpa nama", () => {
+    const r = parse(nik("150890", "320001"));
+    expect(r.reasons).toEqual(["invalid_region_code"]);
+    expect(r.region).toMatchObject({ provinceName: "Jawa Barat", regencyName: null });
+  });
+
+  it("data berversi, bersumber, dan jumlahnya sesuai Kepmendagri 2025", () => {
+    expect(REGION_DATA_VERSION).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(regionData.source.join(" ")).toMatch(/300\.2\.2-2430 Tahun 2025/);
+    expect(regionData.counts).toEqual({ provinces: 38, regencies: 514, districts: 7285 });
+    expect(Object.keys(regionData.provinces)).toHaveLength(38);
+    expect(Object.keys(regionData.regencies)).toHaveLength(514);
+    expect(Object.keys(regionData.districts)).toHaveLength(7285);
+  });
+
+  it("semua kode berformat benar dan berhierarki (kecamatan → kab/kota → provinsi)", () => {
+    for (const code of Object.keys(regionData.provinces)) expect(code).toMatch(/^\d{2}$/);
+    for (const code of Object.keys(regionData.regencies)) {
+      expect(code).toMatch(/^\d{4}$/);
+      expect(regionData.provinces, code).toHaveProperty(code.slice(0, 2));
+    }
+    for (const code of Object.keys(regionData.districts)) {
+      expect(code).toMatch(/^\d{6}$/);
+      expect(regionData.regencies, code).toHaveProperty(code.slice(0, 4));
+    }
   });
 });

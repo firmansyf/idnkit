@@ -67,6 +67,7 @@ components:
             - province_name
             - regency_name
             - district_name
+          description: Kode = tempat NIK pertama kali diterbitkan. Nama menurut data Kepmendagri terkini; null jika kode tidak ada lagi (mis. NIK lama dari wilayah yang sudah dimekarkan). Nama null tidak membuat format tidak valid.
         birth_date:
           type:
             - string
@@ -88,6 +89,9 @@ components:
             - null
         serial:
           type: string
+        data_version:
+          type: string
+          description: Versi data wilayah yang dipakai untuk nama
       required:
         - format_valid
         - reasons
@@ -95,6 +99,7 @@ components:
         - birth_year_ambiguous
         - birth_year_candidates
         - gender
+        - data_version
       example:
         format_valid: true
         reasons: []
@@ -102,15 +107,16 @@ components:
           province_code: "31"
           regency_code: "71"
           district_code: "01"
-          province_name: null
-          regency_name: null
-          district_name: null
+          province_name: Daerah Khusus Ibukota Jakarta
+          regency_name: Kota Administrasi Jakarta Pusat
+          district_name: Gambir
         birth_date: 1990-01-05
         birth_year_ambiguous: false
         birth_year_candidates:
           - 1990
         gender: female
         serial: "0001"
+        data_version: 2026-11-28
     Problem:
       type: object
       properties:

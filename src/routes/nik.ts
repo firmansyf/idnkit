@@ -1,5 +1,5 @@
 import { OpenAPIHono, createRoute, z } from "@hono/zod-openapi";
-import { parseNik, type NikParseResult } from "idnkit";
+import { parseNik, REGION_DATA_VERSION, type NikParseResult } from "idnkit";
 import { requireJson, validationHook } from "../middleware/errors.js";
 import { COMMON_ERROR_RESPONSES, okResponse } from "./shared.js";
 
@@ -14,6 +14,10 @@ const NikRegion = z.object({
   province_name: z.string().nullable(),
   regency_name: z.string().nullable(),
   district_name: z.string().nullable(),
+}).openapi({
+  description:
+    "Kode = tempat NIK pertama kali diterbitkan. Nama menurut data Kepmendagri terkini; null jika kode " +
+    "tidak ada lagi (mis. NIK lama dari wilayah yang sudah dimekarkan). Nama null tidak membuat format tidak valid.",
 });
 
 const NikResult = z
@@ -30,6 +34,7 @@ const NikResult = z
     birth_year_candidates: z.array(z.number().int()),
     gender: z.enum(["male", "female"]).nullable(),
     serial: z.string().optional(),
+    data_version: z.string().openapi({ description: "Versi data wilayah yang dipakai untuk nama" }),
   })
   .openapi("NikResult", {
     example: {
@@ -39,15 +44,16 @@ const NikResult = z
         province_code: "31",
         regency_code: "71",
         district_code: "01",
-        province_name: null,
-        regency_name: null,
-        district_name: null,
+        province_name: "Daerah Khusus Ibukota Jakarta",
+        regency_name: "Kota Administrasi Jakarta Pusat",
+        district_name: "Gambir",
       },
       birth_date: "1990-01-05",
       birth_year_ambiguous: false,
       birth_year_candidates: [1990],
       gender: "female",
       serial: "0001",
+      data_version: REGION_DATA_VERSION,
     },
   });
 
@@ -92,10 +98,9 @@ export function toResponse(r: NikParseResult): z.infer<typeof NikResult> {
             province_code: r.region.provinceCode,
             regency_code: r.region.regencyCode,
             district_code: r.region.districtCode,
-            // Nama wilayah menunggu dataset berversi di src/data/.
-            province_name: null,
-            regency_name: null,
-            district_name: null,
+            province_name: r.region.provinceName,
+            regency_name: r.region.regencyName,
+            district_name: r.region.districtName,
           },
         }),
     birth_date: r.birthDate,
@@ -103,5 +108,6 @@ export function toResponse(r: NikParseResult): z.infer<typeof NikResult> {
     birth_year_candidates: r.birthYearCandidates,
     gender: r.gender,
     ...(r.serial === null ? {} : { serial: r.serial }),
+    data_version: REGION_DATA_VERSION,
   };
 }

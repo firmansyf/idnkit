@@ -2,8 +2,23 @@
   "name": "idnkit",
   "version": "0.1.0",
   "description": "Validasi dan parsing format data Indonesia: NIK, nomor HP, plat nomor, NPWP. Hanya format, bukan verifikasi identitas.",
-  "keywords": ["indonesia", "nik", "npwp", "phone", "e164", "plat-nomor", "validation", "parser"],
+  "keywords": [
+    "indonesia",
+    "nik",
+    "npwp",
+    "phone",
+    "e164",
+    "plat-nomor",
+    "validation",
+    "parser"
+  ],
   "license": "MIT",
+  "author": "Yusuf Firmansyah",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/firmansyf/idnkit.git",
+    "directory": "packages/idnkit"
+  },
   "type": "module",
   "sideEffects": false,
   "engines": {
@@ -19,7 +34,13 @@
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
-  "files": ["dist", "README.md", "LICENSE"],
+  "files": [
+    "dist",
+    "assets",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
   "scripts": {
     "build": "rm -rf dist && tsc -p tsconfig.build.json",
     "prepack": "pnpm build"
