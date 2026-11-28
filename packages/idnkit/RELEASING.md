@@ -21,25 +21,25 @@ merilis sendiri.
    Konfigurasi baru harus dipakai untuk publish sukses dalam **2 hari**, atau kedaluwarsa dan harus
    dibuat ulang.
 
-### Publish pertama
+### Publish pertama (harus dari lokal)
 
-Dokumentasi npm tidak menyatakan dengan jelas apakah trusted publisher bisa dipasang untuk nama paket
-yang **belum pernah** dipublikasikan. Urutan yang disarankan:
+Trusted publisher hanya bisa dipasang di halaman pengaturan paket yang **sudah ada** di npm
+(terkonfirmasi saat rilis 0.1.0: halaman itu belum ada untuk nama yang belum pernah dipublikasikan,
+dan workflow gagal dengan `E401` karena pertukaran OIDC tidak punya konfigurasi). Jadi versi pertama
+dipublikasikan dari lokal, sekali saja:
 
-1. Coba pasang trusted publisher (langkah 4) lebih dulu. Jika npm mengizinkan, lanjut ke
-   [Setiap rilis](#setiap-rilis).
-2. Jika npm meminta paketnya sudah ada, lakukan staged publish pertama **dari lokal** (npm CLI
-   ≥ 11.15, login dengan `npm login`):
+```sh
+npm login                            # akun dengan 2FA
+cd packages/idnkit                   # jalankan npm DI SINI: root repo menolak npm (devEngines = pnpm)
+git status                           # pastikan bersih dan di commit yang di-tag
+npm stage publish --access public    # prepack menjalankan build
+```
 
-   ```sh
-   cd packages/idnkit
-   npm stage publish --access public   # npm membuat placeholder 0.0.0-stage untuk paket baru
-   npm stage list idnkit
-   npm stage approve <stage-id>        # butuh 2FA
-   ```
+Lalu setujui di npmjs.com → tab **Staged Packages** (atau `npm stage approve <stage-id>`), dengan 2FA.
+Versi pertama ini tidak punya provenance karena tidak dipublikasikan dari CI.
 
-   Versi pertama ini tidak punya provenance (dipublikasikan dari lokal). Setelah paket ada, pasang
-   trusted publisher (langkah 4); rilis berikutnya lewat workflow dan punya provenance.
+Setelah paket ada, pasang trusted publisher (langkah 4 di atas). Mulai rilis berikutnya semuanya lewat
+workflow dan mendapat provenance.
 
 ## Setiap rilis
 
