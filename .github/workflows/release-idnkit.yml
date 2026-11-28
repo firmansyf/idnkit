@@ -1,0 +1,71 @@
+# Rilis paket npm `idnkit`. Dipicu oleh tag `idnkit-vX.Y.Z` (lihat packages/idnkit/RELEASING.md).
+#
+# Memakai npm trusted publishing (OIDC, tanpa token) dan `npm stage publish`: versi tidak langsung
+# live, tetapi menunggu persetujuan maintainer dengan 2FA di npmjs.com atau `npm stage approve`.
+# Provenance dibuat otomatis oleh npm (hanya untuk repo publik).
+# Ref: https://docs.npmjs.com/trusted-publishers , https://docs.npmjs.com/staged-publishing
+name: Release idnkit
+
+on:
+  push:
+    tags: ["idnkit-v*.*.*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-idnkit
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: Tag = versi package.json, dan CHANGELOG bertanggal
+        run: |
+          TAG_VERSION="${GITHUB_REF_NAME#idnkit-v}"
+          PKG_VERSION="$(node -p 'require("./packages/idnkit/package.json").version')"
+          if [ "$TAG_VERSION" != "$PKG_VERSION" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME tidak cocok dengan package.json ($PKG_VERSION)"; exit 1
+          fi
+          if ! grep -Eq "^## \[$PKG_VERSION\] - [0-9]{4}-[0-9]{2}-[0-9]{2}$" packages/idnkit/CHANGELOG.md; then
+            echo "::error::CHANGELOG.md belum punya entri '## [$PKG_VERSION] - YYYY-MM-DD'"; exit 1
+          fi
+
+      - name: Test paket
+        run: pnpm exec vitest run packages/idnkit
+      - name: Typecheck
+        run: pnpm db:generate && pnpm typecheck
+      - name: publint + are-the-types-wrong
+        run: pnpm --filter idnkit lint:package
+
+  publish:
+    needs: verify
+    runs-on: ubuntu-latest
+    # Harus sama dengan "Environment name" di konfigurasi trusted publisher npmjs.com.
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write # wajib untuk OIDC trusted publishing
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          registry-url: "https://registry.npmjs.org"
+          # Sengaja tanpa `cache:` di job yang punya izin publish.
+      - name: npm CLI >= 11.15 (syarat staged publishing)
+        run: npm install -g npm@11.17.0 && npm --version
+      - run: pnpm install --frozen-lockfile
+      - name: Staged publish (menunggu persetujuan 2FA)
+        working-directory: packages/idnkit
+        run: npm stage publish --access public

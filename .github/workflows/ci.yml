@@ -48,8 +48,39 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm test:coverage
       - run: pnpm build
-      - name: Cek paket npm idnkit bisa di-pack
-        run: pnpm --filter idnkit pack --pack-destination "$RUNNER_TEMP"
+
+  package:
+    name: package (node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # Batas bawah engines (>=22.12), LTS terbaru 22, dan 24.
+        node: ["22.12.0", "22", "24"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: publint + are-the-types-wrong
+        run: pnpm --filter idnkit lint:package
+      - name: Pack
+        run: pnpm --filter idnkit pack --pack-destination "$RUNNER_TEMP/pack"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Smoke test sebagai konsumen
+        working-directory: ${{ runner.temp }}
+        run: |
+          mkdir consumer && cd consumer
+          npm init -y > /dev/null
+          npm install --no-audit --no-fund "$RUNNER_TEMP"/pack/idnkit-*.tgz
+          cp "$GITHUB_WORKSPACE/packages/idnkit/scripts/smoke.mjs" .
+          node smoke.mjs 2>&1 | tee out.txt
+          if grep -q "ExperimentalWarning" out.txt; then echo "::error::ExperimentalWarning di Node ${{ matrix.node }}"; exit 1; fi
 
   docker:
     runs-on: ubuntu-latest

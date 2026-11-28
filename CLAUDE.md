@@ -123,8 +123,10 @@ Catatan setup:
 - TypeScript dipin ke 6.0.x karena typescript-eslint 8.x belum mendukung TS 7.
 - `esbuild` diizinkan menjalankan build script lewat `allowBuilds` di `pnpm-workspace.yaml` (dibutuhkan tsx/vitest).
 - ESLint melarang paket `idnkit` mengimpor hono/prisma/`node:*`, dan melarang `console.log` (hanya `warn`/`error`).
-- Paket `idnkit`: lisensi MIT, ESM + `.d.ts`, Node >= 20.10. Belum dipublikasikan ke npm. Cek isi tarball:
-  `pnpm --filter idnkit pack`. `pnpm build` membangun paket dulu, baru API.
+- Paket `idnkit`: lisensi MIT, ESM + `.d.ts`, Node >= 22.12 (di bawahnya impor JSON memunculkan peringatan).
+  Belum dipublikasikan. Rilis: `packages/idnkit/RELEASING.md` (tag `idnkit-vX.Y.Z` → workflow
+  `release-idnkit.yml` → `npm stage publish` → disetujui manual dengan 2FA). Cek paket:
+  `pnpm --filter idnkit lint:package` (publint + attw). `pnpm build` membangun paket dulu, baru API.
 - Prisma 7 (generator `prisma-client` + `@prisma/adapter-pg`). Prisma 8 masih RC saat dipasang.
 - Test integrasi Prisma (`tests/db/`) hanya jalan bila `TEST_DATABASE_URL` di-set; selain itu di-skip.
 - Data wilayah NIK: `packages/idnkit/src/data/id-regions.json` (Kepmendagri 300.2.2-2430/2025, via cahyadsn/wilayah, MIT).

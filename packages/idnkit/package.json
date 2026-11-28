@@ -19,10 +19,13 @@
     "url": "git+https://github.com/firmansyf/idnkit.git",
     "directory": "packages/idnkit"
   },
+  "bugs": {
+    "url": "https://github.com/firmansyf/idnkit/issues"
+  },
   "type": "module",
   "sideEffects": false,
   "engines": {
-    "node": ">=20.10"
+    "node": ">=22.12"
   },
   "exports": {
     ".": {
@@ -39,13 +42,22 @@
     "assets",
     "README.md",
     "LICENSE",
-    "THIRD_PARTY_NOTICES.md"
+    "THIRD_PARTY_NOTICES.md",
+    "CHANGELOG.md"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "rm -rf dist && tsc -p tsconfig.build.json",
-    "prepack": "pnpm build"
+    "prepack": "pnpm build",
+    "lint:package": "publint && attw --pack . --ignore-rules cjs-resolves-to-esm"
   },
   "dependencies": {
     "libphonenumber-js": "1.13.17"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "0.18.5",
+    "publint": "0.3.25"
   }
 }

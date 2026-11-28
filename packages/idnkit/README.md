@@ -13,7 +13,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Status-Under%20Development-blue" alt="Status: Under Development" />
   <img src="https://img.shields.io/badge/Developed%20by-YF%20Labs-indigo" alt="Developed by YF Labs" />
-  <img src="https://img.shields.io/badge/Node.js-%3E%3D20.10-brightgreen" alt="Node.js >= 20.10" />
+  <img src="https://img.shields.io/badge/Node.js-%3E%3D22.12-brightgreen" alt="Node.js >= 22.12" />
   <img src="https://img.shields.io/badge/License-MIT-yellow" alt="License: MIT" />
 </p>
 
@@ -27,7 +27,7 @@ Validasi dan parsing **format** data Indonesia untuk form dan backend: NIK, nomo
 
 - Fungsi murni, tanpa I/O, tanpa jaringan.
 - Data referensi (kode plat, prefix operator) disertakan, berversi, dan mencantumkan sumbernya.
-- ESM + tipe TypeScript. Node.js ≥ 20.10.
+- ESM + tipe TypeScript. Node.js ≥ 22.12 (Node 20 sudah EOL; di Node < 22.12 impor data JSON memunculkan peringatan eksperimental).
 
 ```sh
 npm install idnkit
