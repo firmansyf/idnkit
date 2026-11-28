@@ -1,13 +1,13 @@
 # Changelog
 
-Semua perubahan penting pada paket `idnkit` dicatat di sini.
+Semua perubahan penting pada paket `@yusuf-dev/idnkit` dicatat di sini.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/), versi mengikuti [Semantic Versioning](https://semver.org/lang/id/).
 
 Selama versi masih `0.x`, perubahan yang tidak kompatibel bisa terjadi di rilis minor.
 
 ## [Unreleased]
 
-## [0.1.0] - 2026-11-28
+## [0.1.0] - 2026-11-29
 
 Rilis pertama.
 

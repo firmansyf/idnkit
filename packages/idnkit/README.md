@@ -30,13 +30,13 @@ Validasi dan parsing **format** data Indonesia untuk form dan backend: NIK, nomo
 - ESM + tipe TypeScript. Node.js ≥ 22.12 (Node 20 sudah EOL; di Node < 22.12 impor data JSON memunculkan peringatan eksperimental).
 
 ```sh
-npm install idnkit
+npm install @yusuf-dev/idnkit
 ```
 
 ## NIK
 
 ```ts
-import { parseNik } from "idnkit";
+import { parseNik } from "@yusuf-dev/idnkit";
 
 parseNik("3171014501900001", { referenceDate: new Date() });
 // {
@@ -63,7 +63,7 @@ parseNik("3171014501900001", { referenceDate: new Date() });
 ## Nomor HP
 
 ```ts
-import { normalizePhone } from "idnkit";
+import { normalizePhone } from "@yusuf-dev/idnkit";
 
 normalizePhone("0812-3456-7890");
 // { formatValid: true, e164: "+6281234567890", national: "0812-3456-7890",
@@ -77,7 +77,7 @@ jadi jangan dipakai sebagai fakta. Lihat `OPERATOR_HINT_NOTE`.
 ## Plat nomor
 
 ```ts
-import { parsePlate } from "idnkit";
+import { parsePlate } from "@yusuf-dev/idnkit";
 
 parsePlate("b1234abc");
 // { formatValid: true, regionCode: "B", province: "DKI Jakarta", number: "1234",
@@ -90,7 +90,7 @@ dikembalikan sebagai `special_plate_unsupported`.
 ## NPWP
 
 ```ts
-import { validateNpwp } from "idnkit";
+import { validateNpwp } from "@yusuf-dev/idnkit";
 
 validateNpwp("01.234.567.8-901.000", { referenceDate: new Date() });
 // { formatValid: true, format: "legacy_15", normalized: "01.234.567.8-901.000", npwp16Type: null, reasons: [] }

@@ -1,5 +1,5 @@
 import { OpenAPIHono, createRoute, z } from "@hono/zod-openapi";
-import { normalizePhone, OPERATOR_HINT_NOTE, type PhoneNormalizeResult } from "idnkit";
+import { normalizePhone, OPERATOR_HINT_NOTE, type PhoneNormalizeResult } from "@yusuf-dev/idnkit";
 import { requireJson, validationHook } from "../middleware/errors.js";
 import { COMMON_ERROR_RESPONSES, okResponse } from "./shared.js";
 

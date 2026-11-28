@@ -1,4 +1,4 @@
-# Rilis paket npm `idnkit`. Dipicu oleh tag `idnkit-vX.Y.Z` (lihat packages/idnkit/RELEASING.md).
+# Rilis paket npm `@yusuf-dev/idnkit`. Dipicu oleh tag `idnkit-vX.Y.Z` (lihat packages/idnkit/RELEASING.md).
 #
 # Memakai npm trusted publishing (OIDC, tanpa token) dan `npm stage publish`: versi tidak langsung
 # live, tetapi menunggu persetujuan maintainer dengan 2FA di npmjs.com atau `npm stage approve`.
@@ -45,7 +45,7 @@ jobs:
       - name: Typecheck
         run: pnpm db:generate && pnpm typecheck
       - name: publint + are-the-types-wrong
-        run: pnpm --filter idnkit lint:package
+        run: pnpm --filter @yusuf-dev/idnkit lint:package
 
   publish:
     needs: verify
@@ -68,7 +68,18 @@ jobs:
       - name: npm CLI >= 11.15 (syarat staged publishing)
         run: npm install -g npm@11.17.0 && npm --version
       - run: pnpm install --frozen-lockfile
+      - name: Lewati jika versi sudah ada di npm
+        id: published
+        working-directory: packages/idnkit
+        run: |
+          NAME="$(node -p 'require("./package.json").name')"
+          VERSION="$(node -p 'require("./package.json").version')"
+          if npm view "$NAME@$VERSION" version > /dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::$NAME@$VERSION sudah ada di npm; publish dilewati"
+          fi
       - name: Staged publish (menunggu persetujuan 2FA)
+        if: steps.published.outputs.exists != 'true'
         working-directory: packages/idnkit
         run: npm stage publish --access public
       - name: Diagnosis OIDC (hanya jika publish gagal)

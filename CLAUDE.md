@@ -4,9 +4,10 @@ Nama produk: **idnkit**. Public API + paket npm untuk validasi dan parsing data 
 (NIK, nomor HP, plat nomor, NPWP). Target pengguna: developer yang butuh validasi format di form/backend.
 
 Penamaan:
-- Paket npm inti (hasil ekstrak `core/`): `idnkit`
+- Paket npm inti (hasil ekstrak `core/`): `@yusuf-dev/idnkit` (folder `packages/idnkit`)
 - Repo API hosted: `idnkit-api`
-- Status: nama npm `idnkit` tersedia saat dicek (24 Nov 2026) tetapi BELUM didaftarkan. Domain, GitHub handle, dan merek dagang belum dicek.
+- Status: nama tanpa scope `idnkit` DITOLAK npm saat publish (28 Nov 2026: "too similar to existing package pdfkit"),
+  walau `npm view idnkit` 404. Dipakai scope akun npm `@yusuf-dev` (akun yang sama dengan `lumen-cli`). Domain dan merek dagang belum dicek.
 
 ## Prinsip produk (jangan dilanggar)
 
@@ -30,7 +31,7 @@ Penamaan:
 
 ```
 packages/
-  idnkit/                # paket npm `idnkit` (hasil ekstrak core/, langkah 7) — logika murni, TANPA HTTP/DB
+  idnkit/                # paket npm `@yusuf-dev/idnkit` (hasil ekstrak core/, langkah 7) — logika murni, TANPA HTTP/DB
     src/
       index.ts           # API publik paket
       nik.ts phone.ts plate.ts npwp.ts
@@ -48,7 +49,7 @@ tests/
 ```
 
 Aturan: paket `idnkit` harus fungsi murni dan 100% teruji. Route hanya validasi input -> panggil idnkit -> format output.
-API mengimpor paket sebagai `idnkit` (`workspace:*`). Dev/test/typecheck memakai source TS lewat export condition
+API mengimpor paket sebagai `@yusuf-dev/idnkit` (`workspace:*`). Dev/test/typecheck memakai source TS lewat export condition
 `idnkit-source`; build produksi memakai `packages/idnkit/dist`.
 
 ## Konvensi API
@@ -126,7 +127,7 @@ Catatan setup:
 - Paket `idnkit`: lisensi MIT, ESM + `.d.ts`, Node >= 22.12 (di bawahnya impor JSON memunculkan peringatan).
   Belum dipublikasikan. Rilis: `packages/idnkit/RELEASING.md` (tag `idnkit-vX.Y.Z` → workflow
   `release-idnkit.yml` → `npm stage publish` → disetujui manual dengan 2FA). Cek paket:
-  `pnpm --filter idnkit lint:package` (publint + attw). `pnpm build` membangun paket dulu, baru API.
+  `pnpm --filter @yusuf-dev/idnkit lint:package` (publint + attw). `pnpm build` membangun paket dulu, baru API.
 - Prisma 7 (generator `prisma-client` + `@prisma/adapter-pg`). Prisma 8 masih RC saat dipasang.
 - Test integrasi Prisma (`tests/db/`) hanya jalan bila `TEST_DATABASE_URL` di-set; selain itu di-skip.
 - Data wilayah NIK: `packages/idnkit/src/data/id-regions.json` (Kepmendagri 300.2.2-2430/2025, via cahyadsn/wilayah, MIT).

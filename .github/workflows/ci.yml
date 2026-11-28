@@ -66,9 +66,9 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - name: publint + are-the-types-wrong
-        run: pnpm --filter idnkit lint:package
+        run: pnpm --filter @yusuf-dev/idnkit lint:package
       - name: Pack
-        run: pnpm --filter idnkit pack --pack-destination "$RUNNER_TEMP/pack"
+        run: pnpm --filter @yusuf-dev/idnkit pack --pack-destination "$RUNNER_TEMP/pack"
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node }}

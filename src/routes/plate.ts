@@ -1,5 +1,5 @@
 import { OpenAPIHono, createRoute, z } from "@hono/zod-openapi";
-import { parsePlate, PLATE_DATA_VERSION, type PlateParseResult } from "idnkit";
+import { parsePlate, PLATE_DATA_VERSION, type PlateParseResult } from "@yusuf-dev/idnkit";
 import { requireJson, validationHook } from "../middleware/errors.js";
 import { COMMON_ERROR_RESPONSES, okResponse } from "./shared.js";
 

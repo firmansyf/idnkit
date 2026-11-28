@@ -1,4 +1,4 @@
-# Merilis paket `idnkit`
+# Merilis paket `@yusuf-dev/idnkit`
 
 Rilis berjalan dari GitHub Actions (`.github/workflows/release-idnkit.yml`) memakai npm trusted
 publishing (OIDC, tanpa token npm di repo) dan **staged publishing**: workflow hanya menyiapkan versi,
@@ -9,7 +9,9 @@ merilis sendiri.
 
 1. **Repo GitHub `firmansyf/idnkit` publik.** Provenance npm hanya dibuat untuk repo publik.
    `repository.url` di `package.json` harus persis menunjuk repo ini.
-2. **Akun npm dengan 2FA aktif**, dan nama `idnkit` masih tersedia (dicek 24 Nov 2026).
+2. **Akun npm `yusuf-dev` dengan 2FA aktif** (akun yang sama dengan `lumen-cli`).
+   Nama tanpa scope `idnkit` ditolak npm ("too similar to existing package pdfkit"), maka paket
+   memakai scope akun: `@yusuf-dev/idnkit`.
 3. **Environment GitHub `npm`**: Settings → Environments → New environment → `npm`. Boleh ditambah
    aturan perlindungan (mis. hanya tag `idnkit-v*`).
 4. **Trusted publisher di npmjs.com** (Package settings → Trusted publishing → GitHub Actions):
@@ -52,7 +54,7 @@ workflow dan mendapat provenance.
 
    ```sh
    pnpm exec vitest run packages/idnkit
-   pnpm --filter idnkit lint:package
+   pnpm --filter @yusuf-dev/idnkit lint:package
    ```
 
 5. Commit, tag, push:
@@ -66,7 +68,7 @@ workflow dan mendapat provenance.
 6. Workflow memverifikasi (tag = versi, CHANGELOG, test, typecheck, publint, attw) lalu
    menjalankan `npm stage publish`.
 7. **Setujui** di npmjs.com (tab Staged Packages) atau `npm stage approve <stage-id>` dengan 2FA.
-8. Cek: `npm view idnkit@X.Y.Z` dan badge provenance di halaman paket.
+8. Cek: `npm view @yusuf-dev/idnkit@X.Y.Z` dan badge provenance di halaman paket.
 
 ## Kebijakan versi (SemVer, selama `0.x`)
 

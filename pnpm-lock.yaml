@@ -222,12 +222,12 @@ importers:
       '@scalar/hono-api-reference':
         specifier: 0.12.26
         version: 0.12.26(hono@4.13.21)
+      '@yusuf-dev/idnkit':
+        specifier: workspace:*
+        version: link:packages/idnkit
       hono:
         specifier: ^4.13.21
         version: 4.13.21
-      idnkit:
-        specifier: workspace:*
-        version: link:packages/idnkit
       redis:
         specifier: 6.4.0
         version: 6.4.0

@@ -11,7 +11,7 @@ import {
   PHONE_DATA_VERSION,
   PLATE_DATA_VERSION,
   REGION_DATA_VERSION,
-} from "idnkit";
+} from "@yusuf-dev/idnkit";
 
 const referenceDate = new Date("2026-11-26T00:00:00Z");
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { REGION_DATA_VERSION } from "idnkit";
+import { REGION_DATA_VERSION } from "@yusuf-dev/idnkit";
 import { MAX_BODY_BYTES } from "../../src/app.js";
 import type { LogEntry } from "../../src/lib/logger.js";
 import { expectProblem, setupApp } from "../helpers/app.js";

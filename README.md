@@ -42,7 +42,7 @@ Saat server berjalan, dokumentasi interaktif ada di `/docs` dan spesifikasi JSON
 
 ## Paket npm
 
-Logika validasi juga tersedia sebagai paket npm [`idnkit`](./packages/idnkit) (MIT, belum dipublikasikan),
+Logika validasi juga tersedia sebagai paket npm [`@yusuf-dev/idnkit`](./packages/idnkit) (MIT),
 tanpa HTTP atau database. Repo ini adalah monorepo pnpm: `packages/idnkit` (paket) dan `src/` (API).
 
 ## Prinsip

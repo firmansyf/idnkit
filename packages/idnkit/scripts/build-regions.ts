@@ -3,7 +3,7 @@
  * Kode dan Data Wilayah Administrasi Pemerintahan sesuai Kepmendagri.
  *
  *   curl -fsSL -o /tmp/wilayah.sql https://raw.githubusercontent.com/cahyadsn/wilayah/master/db/wilayah.sql
- *   pnpm --filter idnkit exec tsx scripts/build-regions.ts /tmp/wilayah.sql <versi-YYYY-MM-DD> "<nomor Kepmendagri>" <commit-upstream>
+ *   pnpm --filter @yusuf-dev/idnkit exec tsx scripts/build-regions.ts /tmp/wilayah.sql <versi-YYYY-MM-DD> "<nomor Kepmendagri>" <commit-upstream>
  *
  * Hanya tingkat provinsi, kabupaten/kota, dan kecamatan (6 digit pertama NIK). File SQL hanya
  * di-parse sebagai teks, tidak dieksekusi.
