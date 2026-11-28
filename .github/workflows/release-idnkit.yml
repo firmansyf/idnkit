@@ -58,14 +58,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      # v6 sesuai contoh resmi npm. Sengaja TANPA `registry-url` dan tanpa `cache:`: registry-url menulis
+      # .npmrc berisi token placeholder (NODE_AUTH_TOKEN); bila OIDC gagal, npm diam-diam memakai token
+      # itu dan hanya melaporkan E401, sehingga penyebab sebenarnya tertutup.
+      - uses: actions/setup-node@v6
         with:
           node-version-file: .nvmrc
-          registry-url: "https://registry.npmjs.org"
-          # Sengaja tanpa `cache:` di job yang punya izin publish.
+          package-manager-cache: false
       - name: npm CLI >= 11.15 (syarat staged publishing)
         run: npm install -g npm@11.17.0 && npm --version
       - run: pnpm install --frozen-lockfile
       - name: Staged publish (menunggu persetujuan 2FA)
         working-directory: packages/idnkit
         run: npm stage publish --access public
+      - name: Diagnosis OIDC (hanya jika publish gagal)
+        if: failure()
+        # Hanya baris terkait OIDC dari log debug npm; apa pun yang mirip JWT disamarkan.
+        run: grep -hiE "oidc|trusted" ~/.npm/_logs/*-debug-*.log | sed -E 's/eyJ[A-Za-z0-9._-]+/[REDACTED]/g' | tail -40 || true
