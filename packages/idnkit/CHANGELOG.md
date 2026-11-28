@@ -7,7 +7,7 @@ Selama versi masih `0.x`, perubahan yang tidak kompatibel bisa terjadi di rilis 
 
 ## [Unreleased]
 
-## [0.1.0] - belum dirilis
+## [0.1.0] - 2026-11-28
 
 Rilis pertama.
 
