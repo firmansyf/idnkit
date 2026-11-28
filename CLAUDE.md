@@ -127,6 +127,8 @@ Catatan setup:
   `pnpm --filter idnkit pack`. `pnpm build` membangun paket dulu, baru API.
 - Prisma 7 (generator `prisma-client` + `@prisma/adapter-pg`). Prisma 8 masih RC saat dipasang.
 - Test integrasi Prisma (`tests/db/`) hanya jalan bila `TEST_DATABASE_URL` di-set; selain itu di-skip.
+- CORS: env `CORS_ORIGINS` (origin persis, dipisah koma). Kosong = tanpa CORS; `*`/`null` ditolak saat start.
+  Dipasang sebelum auth agar preflight tidak 401; tanpa cookie (`credentials: false`).
 - Rate limit fixed window per menit di memori proses: tidak dibagi antar instance.
 - OpenAPI: skema Zod di `src/routes/` adalah sumber kebenaran; `openapi.yaml` hasil generate dan dicek test
   (`tests/openapi.test.ts`), termasuk contoh respons = respons nyata. Docs: `/docs` (Scalar, CDN di-pin) dan `/openapi.json`.

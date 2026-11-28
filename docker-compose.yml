@@ -33,6 +33,8 @@ services:
     environment:
       DATABASE_URL: postgresql://idnkit:idnkit@db:5432/idnkit
       PORT: "3000"
+      # Origin browser yang diizinkan, dipisah koma. Kosong = tanpa CORS.
+      CORS_ORIGINS: ${CORS_ORIGINS:-}
     ports:
       - "3000:3000"
     depends_on:
