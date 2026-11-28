@@ -6,6 +6,7 @@ export function accessLog(log: LogFn): MiddlewareHandler {
   return async (c, next) => {
     const start = performance.now();
     await next();
+    const apiKeyId = c.get("apiKey")?.id;
     log({
       event: "request",
       request_id: c.get("requestId"),
@@ -13,6 +14,7 @@ export function accessLog(log: LogFn): MiddlewareHandler {
       endpoint: routePath(c, -1),
       status: c.res.status,
       latency_ms: Math.round((performance.now() - start) * 100) / 100,
+      ...(apiKeyId === undefined ? {} : { api_key_id: apiKeyId }),
     });
   };
 }

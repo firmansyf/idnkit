@@ -94,14 +94,30 @@ pnpm test:coverage        # coverage (v8)
 pnpm lint                 # ESLint (typescript-eslint strictTypeChecked)
 pnpm typecheck            # tsc --noEmit
 pnpm build                # kompilasi ke dist/ (tsconfig.build.json)
-pnpm start                # jalankan dist/server.js
+pnpm start                # jalankan dist/server.js (butuh DATABASE_URL)
 
-docker build -t idnkit-api .
-docker run --rm -p 3000:3000 idnkit-api
+# Database (Postgres via docker-compose, port host 5434; salin .env.example -> .env)
+pnpm db:up                # jalankan Postgres (juga membuat DB idnkit_test)
+pnpm db:generate          # generate Prisma client ke src/db/generated (tidak di-commit)
+pnpm db:migrate           # buat/terapkan migrasi (dev)
+pnpm db:deploy            # terapkan migrasi (CI/prod)
+
+# API key (key mentah hanya dicetak sekali; DB menyimpan hash SHA-256)
+pnpm key create <nama> [--rate-limit 60]
+pnpm key list
+pnpm key revoke <id>
+
+# Full stack
+docker compose up -d --build       # db + migrate + api di :3000
+docker compose run --rm api node dist/cli/api-key.js create <nama>
 ```
 
 Catatan setup:
 - TypeScript dipin ke 6.0.x karena typescript-eslint 8.x belum mendukung TS 7.
 - `esbuild` diizinkan menjalankan build script lewat `allowBuilds` di `pnpm-workspace.yaml` (dibutuhkan tsx/vitest).
 - ESLint melarang `core/` mengimpor hono/prisma/`node:*`, dan melarang `console.log` (hanya `warn`/`error`).
-- `docker-compose.yml` (app + PostgreSQL) belum ada; ditambahkan di langkah 4 saat DB dibutuhkan.
+- Prisma 7 (generator `prisma-client` + `@prisma/adapter-pg`). Prisma 8 masih RC saat dipasang.
+- Test integrasi Prisma (`tests/db/`) hanya jalan bila `TEST_DATABASE_URL` di-set; selain itu di-skip.
+- Rate limit fixed window per menit di memori proses: tidak dibagi antar instance.
+- Metering: agregat harian UTC per (api key, endpoint, kelas status 2xx/4xx/5xx), dicatat setelah auth
+  dan sebelum rate limit (429 ikut tercatat sebagai 4xx). Pencatatan tidak ditunggu; gagal hanya di-log.

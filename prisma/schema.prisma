@@ -1,0 +1,41 @@
+// Database HANYA untuk API key dan metering pemakaian (CLAUDE.md).
+// Jangan pernah menambahkan tabel/kolom yang menyimpan payload (NIK, nomor HP, dsb.).
+
+generator client {
+  provider               = "prisma-client"
+  output                 = "../src/db/generated"
+  moduleFormat           = "esm"
+  importFileExtension    = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model ApiKey {
+  id                 String       @id @default(uuid()) @db.Uuid
+  name               String
+  /// SHA-256 (hex) dari API key. Key mentah tidak pernah disimpan.
+  keyHash            String       @unique @map("key_hash") @db.Char(64)
+  /// Awalan key (mis. "idk_AbCd1234") untuk identifikasi di dashboard/CLI.
+  keyPrefix          String       @map("key_prefix")
+  rateLimitPerMinute Int          @default(60) @map("rate_limit_per_minute")
+  createdAt          DateTime     @default(now()) @map("created_at") @db.Timestamptz
+  revokedAt          DateTime?    @map("revoked_at") @db.Timestamptz
+  usage              UsageDaily[]
+
+  @@map("api_keys")
+}
+
+/// Agregat harian per API key, endpoint, dan kelas status (2xx/4xx/5xx). Hari dalam UTC.
+model UsageDaily {
+  apiKeyId    String   @map("api_key_id") @db.Uuid
+  day         DateTime @db.Date
+  endpoint    String
+  statusClass String   @map("status_class") @db.Char(3)
+  requests    Int      @default(0)
+  apiKey      ApiKey   @relation(fields: [apiKeyId], references: [id], onDelete: Cascade)
+
+  @@id([apiKeyId, day, endpoint, statusClass])
+  @@map("usage_daily")
+}

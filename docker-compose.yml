@@ -1,0 +1,43 @@
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: idnkit
+      POSTGRES_PASSWORD: idnkit
+      POSTGRES_DB: idnkit
+    ports:
+      # 5434 di host agar tidak bentrok dengan Postgres lokal di 5432.
+      - "5434:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - ./docker/initdb.sql:/docker-entrypoint-initdb.d/initdb.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U idnkit -d idnkit"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  migrate:
+    build:
+      context: .
+      target: build
+    command: ["pnpm", "exec", "prisma", "migrate", "deploy"]
+    environment:
+      DATABASE_URL: postgresql://idnkit:idnkit@db:5432/idnkit
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://idnkit:idnkit@db:5432/idnkit
+      PORT: "3000"
+    ports:
+      - "3000:3000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+volumes:
+  pgdata:

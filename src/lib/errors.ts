@@ -22,6 +22,7 @@ export interface ProblemDefinition {
 export const PROBLEMS = {
   validationError: { type: "/problems/validation-error", title: "Request body failed validation", status: 400 },
   malformedJson: { type: "/problems/malformed-json", title: "Request body is not valid JSON", status: 400 },
+  unauthorized: { type: "/problems/unauthorized", title: "Missing or invalid API key", status: 401 },
   notFound: { type: "/problems/not-found", title: "Resource not found", status: 404 },
   payloadTooLarge: { type: "/problems/payload-too-large", title: "Request body too large", status: 413 },
   unsupportedMediaType: {
@@ -29,6 +30,7 @@ export const PROBLEMS = {
     title: "Content-Type must be application/json",
     status: 415,
   },
+  rateLimited: { type: "/problems/rate-limited", title: "Rate limit exceeded", status: 429 },
   internal: { type: "/problems/internal-error", title: "Internal server error", status: 500 },
 } as const satisfies Record<string, ProblemDefinition>;
 

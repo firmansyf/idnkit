@@ -1,20 +1,29 @@
 import { serve } from "@hono/node-server";
 import { createApp } from "./app.js";
+import { createPrismaClient, prismaApiKeyStore, prismaUsageStore } from "./db/prisma-stores.js";
+
+const databaseUrl = process.env.DATABASE_URL;
+if (!databaseUrl) {
+  console.error("DATABASE_URL is required");
+  process.exit(1);
+}
 
 const port = Number(process.env.PORT ?? 3000);
 const hostname = process.env.HOST ?? "0.0.0.0";
+const prisma = createPrismaClient(databaseUrl);
 
-const server = serve({ fetch: createApp().fetch, port, hostname }, (info) => {
+const app = createApp({ apiKeys: prismaApiKeyStore(prisma), usage: prismaUsageStore(prisma) });
+
+const server = serve({ fetch: app.fetch, port, hostname }, (info) => {
   process.stdout.write(`idnkit-api listening on http://${info.address}:${String(info.port)}\n`);
 });
 
 function shutdown() {
   server.close((err) => {
-    if (err) {
-      console.error(err);
-      process.exit(1);
-    }
-    process.exit(0);
+    void prisma.$disconnect().finally(() => {
+      if (err) console.error(err);
+      process.exit(err ? 1 : 0);
+    });
   });
 }
 

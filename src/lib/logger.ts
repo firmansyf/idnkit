@@ -20,6 +20,13 @@ export type LogEntry =
       endpoint: string;
       /** Hanya nama kelas error. Pesan/stack bisa memuat data input, jadi tidak dicatat. */
       error_name: string;
+    }
+  | {
+      /** Gagal mencatat pemakaian; request tetap dilayani. */
+      event: "metering_failed";
+      request_id: string;
+      api_key_id: string;
+      error_name: string;
     };
 
 export type LogFn = (entry: LogEntry) => void;

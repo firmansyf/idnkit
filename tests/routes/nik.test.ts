@@ -1,26 +1,17 @@
 import { describe, expect, it } from "vitest";
-import { createApp, MAX_BODY_BYTES } from "../../src/app.js";
+import { MAX_BODY_BYTES } from "../../src/app.js";
 import type { LogEntry } from "../../src/lib/logger.js";
+import { expectProblem, setupApp } from "../helpers/app.js";
 
-const NOW = new Date("2026-11-26T00:00:00Z");
 const NIK = "3171014501900001";
 
 function setup(opts: { now?: () => Date } = {}) {
-  const logs: LogEntry[] = [];
-  const app = createApp({ now: opts.now ?? (() => NOW), log: (e) => logs.push(e) });
+  const ctx = setupApp(opts.now ? { now: opts.now } : {});
+  // `headers` menggantikan Content-Type default (untuk menguji 415); Authorization selalu dikirim.
   const post = (body: string, headers: Record<string, string> = { "Content-Type": "application/json" }) =>
-    app.request("/v1/nik/parse", { method: "POST", body, headers });
-  return { app, logs, post };
-}
-
-async function expectProblem(res: Response, status: number, type: string) {
-  expect(res.status).toBe(status);
-  expect(res.headers.get("Content-Type")).toMatch(/^application\/problem\+json/);
-  const body = (await res.json()) as Record<string, unknown>;
-  expect(body).toMatchObject({ type, status });
-  expect(typeof body.title).toBe("string");
-  expect(body.request_id).toBe(res.headers.get("X-Request-Id"));
-  return body;
+    ctx.app.request("/v1/nik/parse", { method: "POST", body, headers: { ...ctx.auth, ...headers } });
+  const get = (path: string) => ctx.app.request(path, { headers: ctx.auth });
+  return { ...ctx, post, get };
 }
 
 describe("POST /v1/nik/parse — sukses", () => {
@@ -153,13 +144,13 @@ describe("POST /v1/nik/parse — error (RFC 9457)", () => {
   });
 
   it("GET tidak didukung (data sensitif tidak lewat query string) → 404", async () => {
-    const { app } = setup();
-    await expectProblem(await app.request(`/v1/nik/parse?nik=${NIK}`), 404, "/problems/not-found");
+    const { get } = setup();
+    await expectProblem(await get(`/v1/nik/parse?nik=${NIK}`), 404, "/problems/not-found");
   });
 
   it("route tidak dikenal → 404", async () => {
-    const { app } = setup();
-    await expectProblem(await app.request("/v1/tidak-ada"), 404, "/problems/not-found");
+    const { get } = setup();
+    await expectProblem(await get("/v1/tidak-ada"), 404, "/problems/not-found");
   });
 
   it("error tak terduga → 500 generik", async () => {
@@ -206,7 +197,7 @@ describe("logging — payload tidak pernah ter-log", () => {
     ["validasi gagal", async () => { const s = setup(); await s.post(JSON.stringify({ nik: Number(NIK) })); return s; }],
     ["JSON rusak", async () => { const s = setup(); await s.post(`{"nik":"${NIK}`); return s; }],
     ["415", async () => { const s = setup(); await s.post(NIK, { "Content-Type": "text/plain" }); return s; }],
-    ["query string", async () => { const s = setup(); await s.app.request(`/v1/nik/parse?nik=${NIK}`); return s; }],
+    ["query string", async () => { const s = setup(); await s.get(`/v1/nik/parse?nik=${NIK}`); return s; }],
     [
       "error dengan pesan berisi payload",
       async () => {
@@ -231,7 +222,7 @@ describe("logging — payload tidak pernah ter-log", () => {
     const entry = logs.find((e) => e.event === "request");
     expect(entry).toBeDefined();
     expect(Object.keys(entry ?? {}).sort()).toEqual(
-      ["endpoint", "event", "latency_ms", "method", "request_id", "status"].sort(),
+      ["api_key_id", "endpoint", "event", "latency_ms", "method", "request_id", "status"].sort(),
     );
     expect(entry).toMatchObject({ endpoint: "/v1/nik/parse", method: "POST", status: 200 });
   });
