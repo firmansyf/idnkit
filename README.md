@@ -19,7 +19,8 @@ Tahap awal (v0.1.0). Semua endpoint (NIK, nomor HP, plat nomor, NPWP) sudah ters
 | `POST /v1/plate/parse`     | ✅ tersedia  |
 | `POST /v1/npwp/validate`   | ✅ tersedia  |
 
-Kontrak API awal ada di [`openapi.yaml`](./openapi.yaml).
+Kontrak API ada di [`openapi.yaml`](./openapi.yaml), dihasilkan dari skema Zod (`pnpm openapi:generate`).
+Saat server berjalan, dokumentasi interaktif ada di `/docs` dan spesifikasi JSON di `/openapi.json`.
 
 ## Prinsip
 
@@ -52,6 +53,7 @@ curl localhost:3000/v1/health
 | `pnpm lint`          | ESLint                                  |
 | `pnpm typecheck`     | Pemeriksaan tipe (`tsc --noEmit`)       |
 | `pnpm build`         | Kompilasi ke `dist/`                    |
+| `pnpm openapi:generate` | Tulis ulang `openapi.yaml` dari skema Zod |
 | `pnpm start`         | Menjalankan hasil build                 |
 
 ### Docker

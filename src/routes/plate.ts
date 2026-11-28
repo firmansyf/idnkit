@@ -1,7 +1,7 @@
 import { OpenAPIHono, createRoute, z } from "@hono/zod-openapi";
 import { parsePlate, PLATE_DATA_VERSION, type PlateParseResult } from "../core/plate.js";
 import { requireJson, validationHook } from "../middleware/errors.js";
-import { COMMON_ERROR_RESPONSES } from "./shared.js";
+import { COMMON_ERROR_RESPONSES, okResponse } from "./shared.js";
 
 const PlateRequest = z
   .object({ plate: z.string().openapi({ examples: ["B 1234 ABC"] }) })
@@ -23,7 +23,19 @@ const PlateResult = z
     normalized: z.string().nullable().openapi({ examples: ["B 1234 ABC"] }),
     data_version: z.string(),
   })
-  .openapi("PlateResult");
+  .openapi("PlateResult", {
+    example: {
+      format_valid: true,
+      reasons: [],
+      region_code: "B",
+      region_name: "Jakarta, Kepulauan Seribu, Depok, Bekasi, Tangerang, Tangerang Selatan",
+      province: "DKI Jakarta",
+      number: "1234",
+      suffix: "ABC",
+      normalized: "B 1234 ABC",
+      data_version: PLATE_DATA_VERSION,
+    },
+  });
 
 export const parsePlateRoute = createRoute({
   method: "post",
@@ -35,7 +47,7 @@ export const parsePlateRoute = createRoute({
     body: { required: true, content: { "application/json": { schema: PlateRequest } } },
   },
   responses: {
-    200: { description: "Hasil parsing", content: { "application/json": { schema: PlateResult } } },
+    200: okResponse("Hasil parsing", PlateResult),
     ...COMMON_ERROR_RESPONSES,
   },
 });

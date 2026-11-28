@@ -1,7 +1,7 @@
 import { OpenAPIHono, createRoute, z } from "@hono/zod-openapi";
 import { normalizePhone, OPERATOR_HINT_NOTE, type PhoneNormalizeResult } from "../core/phone.js";
 import { requireJson, validationHook } from "../middleware/errors.js";
-import { COMMON_ERROR_RESPONSES } from "./shared.js";
+import { COMMON_ERROR_RESPONSES, okResponse } from "./shared.js";
 
 const PhoneRequest = z
   .object({ phone: z.string().openapi({ examples: ["0812-3456-7890"] }) })
@@ -23,7 +23,17 @@ const PhoneResult = z
       description: "Peringatan yang menyertai operator_hint; ada hanya jika operator_hint tidak null.",
     }),
   })
-  .openapi("PhoneResult");
+  .openapi("PhoneResult", {
+    example: {
+      format_valid: true,
+      reasons: [],
+      e164: "+6281234567890",
+      national: "0812-3456-7890",
+      type: "mobile",
+      operator_hint: "Telkomsel",
+      operator_hint_note: OPERATOR_HINT_NOTE,
+    },
+  });
 
 export const normalizePhoneRoute = createRoute({
   method: "post",
@@ -35,7 +45,7 @@ export const normalizePhoneRoute = createRoute({
     body: { required: true, content: { "application/json": { schema: PhoneRequest } } },
   },
   responses: {
-    200: { description: "Hasil normalisasi", content: { "application/json": { schema: PhoneResult } } },
+    200: okResponse("Hasil normalisasi", PhoneResult),
     ...COMMON_ERROR_RESPONSES,
   },
 });

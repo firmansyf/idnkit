@@ -10,6 +10,8 @@ import { apiKeyAuth } from "./middleware/auth.js";
 import { errorHandler, notFoundHandler, validationHook } from "./middleware/errors.js";
 import { metering } from "./middleware/metering.js";
 import { rateLimit } from "./middleware/rate-limit.js";
+import { registerOpenApi } from "./openapi.js";
+import { healthRoutes } from "./routes/health.js";
 import { nikRoutes } from "./routes/nik.js";
 import { npwpRoutes } from "./routes/npwp.js";
 import { phoneRoutes } from "./routes/phone.js";
@@ -36,7 +38,8 @@ export function createApp(deps: AppDeps) {
 
   // Publik. Didaftarkan SEBELUM middleware auth: handler ini mengembalikan respons
   // sehingga middleware /v1/* di bawah tidak dijalankan untuknya.
-  app.get("/v1/health", (c) => c.json({ status: "ok" }));
+  app.route("/v1", healthRoutes());
+  registerOpenApi(app); // /openapi.json dan /docs (di luar /v1)
 
   app.use(
     "/v1/*",

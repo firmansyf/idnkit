@@ -1,7 +1,7 @@
 import { OpenAPIHono, createRoute, z } from "@hono/zod-openapi";
 import { parseNik, type NikParseResult } from "../core/nik.js";
 import { requireJson, validationHook } from "../middleware/errors.js";
-import { COMMON_ERROR_RESPONSES } from "./shared.js";
+import { COMMON_ERROR_RESPONSES, okResponse } from "./shared.js";
 
 const NikRequest = z
   .object({ nik: z.string().openapi({ examples: ["3171014501900001"] }) })
@@ -31,7 +31,25 @@ const NikResult = z
     gender: z.enum(["male", "female"]).nullable(),
     serial: z.string().optional(),
   })
-  .openapi("NikResult");
+  .openapi("NikResult", {
+    example: {
+      format_valid: true,
+      reasons: [],
+      region: {
+        province_code: "31",
+        regency_code: "71",
+        district_code: "01",
+        province_name: null,
+        regency_name: null,
+        district_name: null,
+      },
+      birth_date: "1990-01-05",
+      birth_year_ambiguous: false,
+      birth_year_candidates: [1990],
+      gender: "female",
+      serial: "0001",
+    },
+  });
 
 export const parseNikRoute = createRoute({
   method: "post",
@@ -43,7 +61,7 @@ export const parseNikRoute = createRoute({
     body: { required: true, content: { "application/json": { schema: NikRequest } } },
   },
   responses: {
-    200: { description: "Hasil parsing", content: { "application/json": { schema: NikResult } } },
+    200: okResponse("Hasil parsing", NikResult),
     ...COMMON_ERROR_RESPONSES,
   },
 });

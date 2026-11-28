@@ -1,7 +1,7 @@
 import { OpenAPIHono, createRoute, z } from "@hono/zod-openapi";
 import { validateNpwp, type NpwpValidateResult } from "../core/npwp.js";
 import { requireJson, validationHook } from "../middleware/errors.js";
-import { COMMON_ERROR_RESPONSES } from "./shared.js";
+import { COMMON_ERROR_RESPONSES, okResponse } from "./shared.js";
 
 const NpwpRequest = z
   .object({ npwp: z.string().openapi({ examples: ["01.234.567.8-901.000"] }) })
@@ -22,7 +22,15 @@ const NpwpResult = z
       description: "Untuk new_16 (PMK 112/2022): NIK orang pribadi penduduk, atau '0' + NPWP 15 digit",
     }),
   })
-  .openapi("NpwpResult");
+  .openapi("NpwpResult", {
+    example: {
+      format_valid: true,
+      reasons: [],
+      format: "legacy_15",
+      normalized: "01.234.567.8-901.000",
+      npwp16_type: null,
+    },
+  });
 
 export const validateNpwpRoute = createRoute({
   method: "post",
@@ -34,7 +42,7 @@ export const validateNpwpRoute = createRoute({
     body: { required: true, content: { "application/json": { schema: NpwpRequest } } },
   },
   responses: {
-    200: { description: "Hasil validasi", content: { "application/json": { schema: NpwpResult } } },
+    200: okResponse("Hasil validasi", NpwpResult),
     ...COMMON_ERROR_RESPONSES,
   },
 });

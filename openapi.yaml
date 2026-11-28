@@ -1,3 +1,4 @@
+# Dihasilkan dari skema Zod oleh `pnpm openapi:generate`. Jangan diedit manual.
 openapi: 3.1.0
 info:
   title: idnkit API
@@ -9,95 +10,332 @@ servers:
   - url: https://api.example.com
 security:
   - bearerAuth: []
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: "API key: `Authorization: Bearer idk_...`"
+  schemas:
+    HealthResult:
+      type: object
+      properties:
+        status:
+          type: string
+          enum:
+            - ok
+      required:
+        - status
+      example:
+        status: ok
+    NikResult:
+      type: object
+      properties:
+        format_valid:
+          type: boolean
+          description: Hanya format. Bukan bukti NIK terdaftar.
+        reasons:
+          type: array
+          items:
+            type: string
+          description: Alasan jika format_valid=false (mis. invalid_length, invalid_birth_date)
+        region:
+          type: object
+          properties:
+            province_code:
+              type: string
+            regency_code:
+              type: string
+            district_code:
+              type: string
+            province_name:
+              type:
+                - string
+                - "null"
+            regency_name:
+              type:
+                - string
+                - "null"
+            district_name:
+              type:
+                - string
+                - "null"
+          required:
+            - province_code
+            - regency_code
+            - district_code
+            - province_name
+            - regency_name
+            - district_name
+        birth_date:
+          type:
+            - string
+            - "null"
+        birth_year_ambiguous:
+          type: boolean
+          description: true jika YY dapat berarti 19YY atau 20YY
+        birth_year_candidates:
+          type: array
+          items:
+            type: integer
+        gender:
+          type:
+            - string
+            - "null"
+          enum:
+            - male
+            - female
+            - null
+        serial:
+          type: string
+      required:
+        - format_valid
+        - reasons
+        - birth_date
+        - birth_year_ambiguous
+        - birth_year_candidates
+        - gender
+      example:
+        format_valid: true
+        reasons: []
+        region:
+          province_code: "31"
+          regency_code: "71"
+          district_code: "01"
+          province_name: null
+          regency_name: null
+          district_name: null
+        birth_date: 1990-01-05
+        birth_year_ambiguous: false
+        birth_year_candidates:
+          - 1990
+        gender: female
+        serial: "0001"
+    Problem:
+      type: object
+      properties:
+        type:
+          type: string
+          format: uri-reference
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
+        request_id:
+          type: string
+      required:
+        - type
+        - title
+        - status
+        - request_id
+      example:
+        type: /problems/validation-error
+        title: Request body failed validation
+        status: 400
+        detail: "nik: Invalid input: expected string, received number"
+        request_id: 3f1c2b8e-5d4a-4e7b-9a10-2c6d8e9f0a1b
+    NikRequest:
+      type: object
+      properties:
+        nik:
+          type: string
+          examples:
+            - "3171014501900001"
+      required:
+        - nik
+    PhoneResult:
+      type: object
+      properties:
+        format_valid:
+          type: boolean
+          description: Hanya format. Bukan bukti nomor aktif atau terdaftar.
+        reasons:
+          type: array
+          items:
+            type: string
+          description: "Alasan jika format_valid=false: not_a_phone_number, not_indonesian, invalid_number, has_extension"
+        e164:
+          type:
+            - string
+            - "null"
+          examples:
+            - "+6281234567890"
+        national:
+          type:
+            - string
+            - "null"
+          examples:
+            - 0812-3456-7890
+        type:
+          type:
+            - string
+            - "null"
+          enum:
+            - mobile
+            - fixed_line
+            - unknown
+            - null
+        operator_hint:
+          type:
+            - string
+            - "null"
+          description: Perkiraan dari prefix. TIDAK andal karena nomor bisa pindah operator (MNP).
+        operator_hint_note:
+          type: string
+          description: Peringatan yang menyertai operator_hint; ada hanya jika operator_hint tidak null.
+      required:
+        - format_valid
+        - reasons
+        - e164
+        - national
+        - type
+        - operator_hint
+      example:
+        format_valid: true
+        reasons: []
+        e164: "+6281234567890"
+        national: 0812-3456-7890
+        type: mobile
+        operator_hint: Telkomsel
+        operator_hint_note: Estimated from the original prefix allocation. Numbers can be ported between operators (MNP), so this is not reliable.
+    PhoneRequest:
+      type: object
+      properties:
+        phone:
+          type: string
+          examples:
+            - 0812-3456-7890
+      required:
+        - phone
+    PlateResult:
+      type: object
+      properties:
+        format_valid:
+          type: boolean
+          description: Hanya format. Bukan bukti kendaraan terdaftar.
+        reasons:
+          type: array
+          items:
+            type: string
+          description: "Alasan jika format_valid=false: invalid_format, special_plate_unsupported, unknown_region_code, invalid_number"
+        region_code:
+          type:
+            - string
+            - "null"
+          examples:
+            - B
+        region_name:
+          type:
+            - string
+            - "null"
+          description: Lingkup wilayah registrasi (bukan domisili pemilik) menurut Perpol 7/2021
+        province:
+          type:
+            - string
+            - "null"
+        number:
+          type:
+            - string
+            - "null"
+        suffix:
+          type:
+            - string
+            - "null"
+        normalized:
+          type:
+            - string
+            - "null"
+          examples:
+            - B 1234 ABC
+        data_version:
+          type: string
+      required:
+        - format_valid
+        - reasons
+        - region_code
+        - region_name
+        - province
+        - number
+        - suffix
+        - normalized
+        - data_version
+      example:
+        format_valid: true
+        reasons: []
+        region_code: B
+        region_name: Jakarta, Kepulauan Seribu, Depok, Bekasi, Tangerang, Tangerang Selatan
+        province: DKI Jakarta
+        number: "1234"
+        suffix: ABC
+        normalized: B 1234 ABC
+        data_version: 2026-11-28
+    PlateRequest:
+      type: object
+      properties:
+        plate:
+          type: string
+          examples:
+            - B 1234 ABC
+      required:
+        - plate
+    NpwpResult:
+      type: object
+      properties:
+        format_valid:
+          type: boolean
+          description: Hanya format. Bukan bukti NPWP terdaftar atau aktif.
+        reasons:
+          type: array
+          items:
+            type: string
+          description: "Alasan jika format_valid=false: invalid_characters, invalid_length, nitku_not_supported, placeholder_number, invalid_nik"
+        format:
+          type:
+            - string
+            - "null"
+          enum:
+            - legacy_15
+            - new_16
+            - null
+        normalized:
+          type:
+            - string
+            - "null"
+          description: "legacy_15: pola 99.999.999.9-999.999; new_16: 16 digit tanpa pemisah"
+        npwp16_type:
+          type:
+            - string
+            - "null"
+          enum:
+            - nik
+            - prefixed_legacy
+            - null
+          description: "Untuk new_16 (PMK 112/2022): NIK orang pribadi penduduk, atau '0' + NPWP 15 digit"
+      required:
+        - format_valid
+        - reasons
+        - format
+        - normalized
+        - npwp16_type
+      example:
+        format_valid: true
+        reasons: []
+        format: legacy_15
+        normalized: 01.234.567.8-901.000
+        npwp16_type: null
+    NpwpRequest:
+      type: object
+      properties:
+        npwp:
+          type: string
+          examples:
+            - 01.234.567.8-901.000
+      required:
+        - npwp
+  parameters: {}
 paths:
-  /v1/nik/parse:
-    post:
-      operationId: parseNik
-      summary: Parse dan validasi struktur NIK
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              required: [nik]
-              properties:
-                nik: { type: string, examples: ["3171014501900001"] }
-      responses:
-        "200":
-          description: Hasil parsing
-          content:
-            application/json:
-              schema: { $ref: "#/components/schemas/NikResult" }
-        "400": { $ref: "#/components/responses/Problem" }
-        "401": { $ref: "#/components/responses/Problem" }
-        "429": { $ref: "#/components/responses/Problem" }
-  /v1/phone/normalize:
-    post:
-      operationId: normalizePhone
-      summary: Normalisasi nomor HP Indonesia ke E.164
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              required: [phone]
-              properties:
-                phone: { type: string, examples: ["0812-3456-7890"] }
-      responses:
-        "200":
-          description: Hasil normalisasi
-          content:
-            application/json:
-              schema: { $ref: "#/components/schemas/PhoneResult" }
-        "400": { $ref: "#/components/responses/Problem" }
-        "401": { $ref: "#/components/responses/Problem" }
-        "429": { $ref: "#/components/responses/Problem" }
-  /v1/plate/parse:
-    post:
-      operationId: parsePlate
-      summary: Parse plat nomor kendaraan
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              required: [plate]
-              properties:
-                plate: { type: string, examples: ["B 1234 ABC"] }
-      responses:
-        "200":
-          description: Hasil parsing
-          content:
-            application/json:
-              schema: { $ref: "#/components/schemas/PlateResult" }
-        "400": { $ref: "#/components/responses/Problem" }
-        "401": { $ref: "#/components/responses/Problem" }
-        "429": { $ref: "#/components/responses/Problem" }
-  /v1/npwp/validate:
-    post:
-      operationId: validateNpwp
-      summary: Validasi format NPWP
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              required: [npwp]
-              properties:
-                npwp: { type: string, examples: ["01.234.567.8-901.000"] }
-      responses:
-        "200":
-          description: Hasil validasi
-          content:
-            application/json:
-              schema: { $ref: "#/components/schemas/NpwpResult" }
-        "400": { $ref: "#/components/responses/Problem" }
-        "401": { $ref: "#/components/responses/Problem" }
-        "429": { $ref: "#/components/responses/Problem" }
   /v1/health:
     get:
       operationId: health
@@ -109,97 +347,249 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                properties:
-                  status: { type: string, examples: ["ok"] }
-                  data_version: { type: string }
-components:
-  securitySchemes:
-    bearerAuth:
-      type: http
-      scheme: bearer
-  responses:
-    Problem:
-      description: Error (RFC 9457)
-      content:
-        application/problem+json:
-          schema: { $ref: "#/components/schemas/Problem" }
-  schemas:
-    Problem:
-      type: object
-      required: [type, title, status, request_id]
-      properties:
-        type: { type: string, format: uri-reference }
-        title: { type: string }
-        status: { type: integer }
-        detail: { type: string }
-        request_id: { type: string }
-    NikResult:
-      type: object
-      required: [format_valid]
-      properties:
-        format_valid:
-          type: boolean
-          description: Hanya format. Bukan bukti NIK terdaftar.
-        reasons:
-          type: array
-          items: { type: string }
-          description: Alasan jika format_valid=false (mis. invalid_length, invalid_birth_date)
-        region:
-          type: object
-          properties:
-            province_code: { type: string }
-            regency_code: { type: string }
-            district_code: { type: string }
-            province_name: { type: [string, "null"] }
-            regency_name: { type: [string, "null"] }
-            district_name: { type: [string, "null"] }
-        birth_date:
-          type: [string, "null"]
-          format: date
-        birth_year_ambiguous:
-          type: boolean
-          description: true jika YY dapat berarti 19YY atau 20YY
-        birth_year_candidates:
-          type: array
-          items: { type: integer }
-        gender:
-          type: [string, "null"]
-          enum: [male, female, null]
-        serial: { type: string }
-        data_version: { type: string }
-    PhoneResult:
-      type: object
-      required: [format_valid]
-      properties:
-        format_valid: { type: boolean }
-        e164: { type: [string, "null"], examples: ["+6281234567890"] }
-        national: { type: [string, "null"] }
-        type:
-          type: [string, "null"]
-          enum: [mobile, fixed_line, unknown, null]
-        operator_hint:
-          type: [string, "null"]
-          description: Perkiraan dari prefix. TIDAK andal karena nomor bisa pindah operator (MNP).
-    PlateResult:
-      type: object
-      required: [format_valid]
-      properties:
-        format_valid: { type: boolean }
-        region_code: { type: string, examples: ["B"] }
-        region_name: { type: [string, "null"] }
-        number: { type: string }
-        suffix: { type: string }
-        data_version: { type: string }
-    NpwpResult:
-      type: object
-      required: [format_valid]
-      properties:
-        format_valid: { type: boolean }
-        format:
-          type: [string, "null"]
-          enum: [legacy_15, new_16, null]
-        normalized: { type: [string, "null"] }
-        reasons:
-          type: array
-          items: { type: string }
+                $ref: "#/components/schemas/HealthResult"
+  /v1/nik/parse:
+    post:
+      operationId: parseNik
+      summary: Parse dan validasi struktur NIK
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NikRequest"
+      responses:
+        "200":
+          description: Hasil parsing
+          headers:
+            X-Request-Id: &a1
+              description: ID request; sama dengan `request_id` di body error
+              schema:
+                type: string
+            X-RateLimit-Limit: &a2
+              description: Batas request per menit untuk API key ini
+              schema:
+                type: integer
+            X-RateLimit-Remaining: &a3
+              description: Sisa request di window saat ini
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NikResult"
+        "400":
+          description: Body tidak valid atau bukan JSON yang sah
+          headers: &a4
+            X-Request-Id: *a1
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "401":
+          description: API key tidak ada atau tidak valid
+          headers: &a5
+            X-Request-Id: *a1
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "413":
+          description: Body melebihi batas ukuran (10 KB)
+          headers: &a6
+            X-Request-Id: *a1
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "415":
+          description: Content-Type bukan application/json
+          headers: &a7
+            X-Request-Id: *a1
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: Rate limit terlampaui
+          headers: &a8
+            X-Request-Id: *a1
+            X-RateLimit-Limit: *a2
+            X-RateLimit-Remaining: *a3
+            Retry-After:
+              description: Detik sampai window berikutnya
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+  /v1/phone/normalize:
+    post:
+      operationId: normalizePhone
+      summary: Normalisasi nomor HP Indonesia ke E.164
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PhoneRequest"
+      responses:
+        "200":
+          description: Hasil normalisasi
+          headers:
+            X-Request-Id: *a1
+            X-RateLimit-Limit: *a2
+            X-RateLimit-Remaining: *a3
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PhoneResult"
+        "400":
+          description: Body tidak valid atau bukan JSON yang sah
+          headers: *a4
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "401":
+          description: API key tidak ada atau tidak valid
+          headers: *a5
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "413":
+          description: Body melebihi batas ukuran (10 KB)
+          headers: *a6
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "415":
+          description: Content-Type bukan application/json
+          headers: *a7
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: Rate limit terlampaui
+          headers: *a8
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+  /v1/plate/parse:
+    post:
+      operationId: parsePlate
+      summary: Parse plat nomor kendaraan
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PlateRequest"
+      responses:
+        "200":
+          description: Hasil parsing
+          headers:
+            X-Request-Id: *a1
+            X-RateLimit-Limit: *a2
+            X-RateLimit-Remaining: *a3
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PlateResult"
+        "400":
+          description: Body tidak valid atau bukan JSON yang sah
+          headers: *a4
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "401":
+          description: API key tidak ada atau tidak valid
+          headers: *a5
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "413":
+          description: Body melebihi batas ukuran (10 KB)
+          headers: *a6
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "415":
+          description: Content-Type bukan application/json
+          headers: *a7
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: Rate limit terlampaui
+          headers: *a8
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+  /v1/npwp/validate:
+    post:
+      operationId: validateNpwp
+      summary: Validasi format NPWP
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NpwpRequest"
+      responses:
+        "200":
+          description: Hasil validasi
+          headers:
+            X-Request-Id: *a1
+            X-RateLimit-Limit: *a2
+            X-RateLimit-Remaining: *a3
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NpwpResult"
+        "400":
+          description: Body tidak valid atau bukan JSON yang sah
+          headers: *a4
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "401":
+          description: API key tidak ada atau tidak valid
+          headers: *a5
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "413":
+          description: Body melebihi batas ukuran (10 KB)
+          headers: *a6
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "415":
+          description: Content-Type bukan application/json
+          headers: *a7
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: Rate limit terlampaui
+          headers: *a8
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+webhooks: {}

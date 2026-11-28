@@ -95,6 +95,7 @@ pnpm lint                 # ESLint (typescript-eslint strictTypeChecked)
 pnpm typecheck            # tsc --noEmit
 pnpm build                # kompilasi ke dist/ (tsconfig.build.json)
 pnpm start                # jalankan dist/server.js (butuh DATABASE_URL)
+pnpm openapi:generate     # tulis ulang openapi.yaml dari skema Zod (wajib setelah ubah skema route)
 
 # Database (Postgres via docker-compose, port host 5434; salin .env.example -> .env)
 pnpm db:up                # jalankan Postgres (juga membuat DB idnkit_test)
@@ -119,5 +120,7 @@ Catatan setup:
 - Prisma 7 (generator `prisma-client` + `@prisma/adapter-pg`). Prisma 8 masih RC saat dipasang.
 - Test integrasi Prisma (`tests/db/`) hanya jalan bila `TEST_DATABASE_URL` di-set; selain itu di-skip.
 - Rate limit fixed window per menit di memori proses: tidak dibagi antar instance.
+- OpenAPI: skema Zod di `src/routes/` adalah sumber kebenaran; `openapi.yaml` hasil generate dan dicek test
+  (`tests/openapi.test.ts`), termasuk contoh respons = respons nyata. Docs: `/docs` (Scalar, CDN di-pin) dan `/openapi.json`.
 - Metering: agregat harian UTC per (api key, endpoint, kelas status 2xx/4xx/5xx), dicatat setelah auth
   dan sebelum rate limit (429 ikut tercatat sebagai 4xx). Pencatatan tidak ditunggu; gagal hanya di-log.
