@@ -9,7 +9,7 @@ NIK, nomor HP, plat nomor kendaraan, dan NPWP.
 
 ## Status
 
-Tahap awal (v0.1.0). Parsing NIK, nomor HP, dan plat nomor sudah tersedia (perlu API key); NPWP menyusul.
+Tahap awal (v0.1.0). Semua endpoint (NIK, nomor HP, plat nomor, NPWP) sudah tersedia dan memerlukan API key.
 
 | Endpoint                   | Status       |
 | -------------------------- | ------------ |
@@ -17,7 +17,7 @@ Tahap awal (v0.1.0). Parsing NIK, nomor HP, dan plat nomor sudah tersedia (perlu
 | `POST /v1/nik/parse`       | ✅ tersedia  |
 | `POST /v1/phone/normalize` | ✅ tersedia  |
 | `POST /v1/plate/parse`     | ✅ tersedia  |
-| `POST /v1/npwp/validate`   | 🚧 rencana   |
+| `POST /v1/npwp/validate`   | ✅ tersedia  |
 
 Kontrak API awal ada di [`openapi.yaml`](./openapi.yaml).
 

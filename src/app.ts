@@ -11,6 +11,7 @@ import { errorHandler, notFoundHandler, validationHook } from "./middleware/erro
 import { metering } from "./middleware/metering.js";
 import { rateLimit } from "./middleware/rate-limit.js";
 import { nikRoutes } from "./routes/nik.js";
+import { npwpRoutes } from "./routes/npwp.js";
 import { phoneRoutes } from "./routes/phone.js";
 import { plateRoutes } from "./routes/plate.js";
 
@@ -49,6 +50,7 @@ export function createApp(deps: AppDeps) {
   app.route("/v1", nikRoutes({ now }));
   app.route("/v1", phoneRoutes());
   app.route("/v1", plateRoutes());
+  app.route("/v1", npwpRoutes({ now }));
 
   app.notFound(notFoundHandler);
   app.onError(errorHandler(log));
