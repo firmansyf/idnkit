@@ -164,20 +164,20 @@ describe("rate limit", () => {
   });
 
   describe("inMemoryRateLimiter", () => {
-    it("Retry-After dibulatkan ke atas, minimal 1 detik", () => {
+    it("Retry-After dibulatkan ke atas, minimal 1 detik", async () => {
       const limiter = inMemoryRateLimiter();
       const t = Date.parse("2026-11-26T00:00:59.900Z");
-      limiter.hit("k", 1, t);
-      expect(limiter.hit("k", 1, t)).toEqual({ allowed: false, limit: 1, remaining: 0, retryAfterSeconds: 1 });
+      await limiter.hit("k", 1, t);
+      expect(await limiter.hit("k", 1, t)).toEqual({ allowed: false, limit: 1, remaining: 0, retryAfterSeconds: 1 });
     });
 
-    it("menyapu window lama saat jumlah key besar", () => {
+    it("menyapu window lama saat jumlah key besar", async () => {
       const limiter = inMemoryRateLimiter();
       const t0 = Date.parse("2026-11-26T00:00:00Z");
-      for (let i = 0; i <= 10_000; i++) limiter.hit(`k${String(i)}`, 1, t0);
+      for (let i = 0; i <= 10_000; i++) await limiter.hit(`k${String(i)}`, 1, t0);
       // Window berikutnya: penyapuan terjadi, key lama mendapat kuota baru.
-      expect(limiter.hit("k0", 1, t0 + 60_000).allowed).toBe(true);
-      expect(limiter.hit("k0", 1, t0 + 60_000).allowed).toBe(false);
+      expect((await limiter.hit("k0", 1, t0 + 60_000)).allowed).toBe(true);
+      expect((await limiter.hit("k0", 1, t0 + 60_000)).allowed).toBe(false);
     });
   });
 });

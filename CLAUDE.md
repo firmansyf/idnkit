@@ -104,7 +104,7 @@ pnpm start                # jalankan dist/server.js (butuh DATABASE_URL)
 pnpm openapi:generate     # tulis ulang openapi.yaml dari skema Zod (wajib setelah ubah skema route)
 
 # Database (Postgres via docker-compose, port host 5434; salin .env.example -> .env)
-pnpm db:up                # jalankan Postgres (juga membuat DB idnkit_test)
+pnpm db:up                # jalankan Postgres (juga membuat DB idnkit_test) dan Redis (port 6380)
 pnpm db:generate          # generate Prisma client ke src/db/generated (tidak di-commit)
 pnpm db:migrate           # buat/terapkan migrasi (dev)
 pnpm db:deploy            # terapkan migrasi (CI/prod)
@@ -132,7 +132,10 @@ Catatan setup:
   Kode yang tidak ada di data → nama null, BUKAN format tidak valid (kode NIK = tempat terbit pertama).
 - CORS: env `CORS_ORIGINS` (origin persis, dipisah koma). Kosong = tanpa CORS; `*`/`null` ditolak saat start.
   Dipasang sebelum auth agar preflight tidak 401; tanpa cookie (`credentials: false`).
-- Rate limit fixed window per menit di memori proses: tidak dibagi antar instance.
+- Rate limit fixed window per menit. `REDIS_URL` di-set → dibagi antar instance (Lua INCR + PEXPIRE relatif,
+  key `idnkit:rl:<api_key_id>:<awal window>`); tidak di-set → in-memory per instance. Saat Redis gagal/lambat
+  (>100 ms) request jatuh ke limiter in-memory (tidak ditolak, tidak lolos tanpa batas); log dibatasi 1x/10 detik.
+  Test integrasi Redis (`tests/lib/redis-rate-limit.test.ts`) jalan bila `TEST_REDIS_URL` di-set.
 - OpenAPI: skema Zod di `src/routes/` adalah sumber kebenaran; `openapi.yaml` hasil generate dan dicek test
   (`tests/openapi.test.ts`), termasuk contoh respons = respons nyata. Docs: `/docs` (Scalar, CDN di-pin) dan `/openapi.json`.
 - Metering: agregat harian UTC per (api key, endpoint, kelas status 2xx/4xx/5xx), dicatat setelah auth

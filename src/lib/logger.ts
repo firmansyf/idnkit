@@ -27,6 +27,16 @@ export type LogEntry =
       request_id: string;
       api_key_id: string;
       error_name: string;
+    }
+  | {
+      /** Redis tidak bisa dipakai; rate limit sementara per instance (in-memory). Dibatasi frekuensinya. */
+      event: "rate_limit_degraded";
+      error_name: string;
+    }
+  | {
+      event: "redis_connection";
+      state: "ready" | "error" | "reconnecting";
+      error_name?: string;
     };
 
 export type LogFn = (entry: LogEntry) => void;

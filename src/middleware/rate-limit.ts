@@ -8,7 +8,7 @@ export function rateLimit(limiter: RateLimiter, now: () => Date): MiddlewareHand
     const apiKey = c.get("apiKey");
     if (apiKey === undefined) throw new Error("rateLimit middleware requires apiKeyAuth");
 
-    const decision = limiter.hit(apiKey.id, apiKey.rateLimitPerMinute, now().getTime());
+    const decision = await limiter.hit(apiKey.id, apiKey.rateLimitPerMinute, now().getTime());
     c.header("X-RateLimit-Limit", String(decision.limit));
     c.header("X-RateLimit-Remaining", String(decision.remaining));
 

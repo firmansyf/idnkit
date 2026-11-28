@@ -26,7 +26,7 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "key": "tsx --env-file-if-exists=.env src/cli/api-key.ts",
-    "db:up": "docker compose up -d --wait db",
+    "db:up": "docker compose up -d --wait db redis",
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",
@@ -41,6 +41,7 @@
     "@scalar/hono-api-reference": "0.12.26",
     "hono": "^4.13.21",
     "idnkit": "workspace:*",
+    "redis": "6.4.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {

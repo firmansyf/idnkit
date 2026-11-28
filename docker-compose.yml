@@ -17,6 +17,19 @@ services:
       timeout: 3s
       retries: 20
 
+  redis:
+    image: redis:8-alpine
+    # Hanya untuk rate limit: tanpa persistensi.
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    ports:
+      # 6380 di host agar tidak bentrok dengan Redis lokal di 6379.
+      - "6380:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
   migrate:
     build:
       context: .
@@ -35,11 +48,14 @@ services:
       PORT: "3000"
       # Origin browser yang diizinkan, dipisah koma. Kosong = tanpa CORS.
       CORS_ORIGINS: ${CORS_ORIGINS:-}
+      REDIS_URL: redis://redis:6379
     ports:
       - "3000:3000"
     depends_on:
       migrate:
         condition: service_completed_successfully
+      redis:
+        condition: service_healthy
 
 volumes:
   pgdata:
