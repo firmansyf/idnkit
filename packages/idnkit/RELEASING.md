@@ -29,9 +29,10 @@ dan workflow gagal dengan `E401` karena pertukaran OIDC tidak punya konfigurasi)
 dipublikasikan dari lokal, sekali saja:
 
 ```sh
-npm login                            # akun dengan 2FA
-cd packages/idnkit                   # jalankan npm DI SINI: root repo menolak npm (devEngines = pnpm)
+cd packages/idnkit                   # SEMUA perintah npm di sini: root repo menolak npm (devEngines = pnpm),
+                                     # termasuk `npm login`
 git status                           # pastikan bersih dan di commit yang di-tag
+npm login                            # akun dengan 2FA; login berlaku global
 npm stage publish --access public    # prepack menjalankan build
 ```
 
