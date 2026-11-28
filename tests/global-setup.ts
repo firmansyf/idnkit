@@ -4,8 +4,18 @@ import { execFileSync } from "node:child_process";
 export default function setup(): void {
   const url = process.env.TEST_DATABASE_URL;
   if (!url) return;
-  execFileSync("pnpm", ["exec", "prisma", "migrate", "deploy"], {
-    env: { ...process.env, DATABASE_URL: url },
-    stdio: "ignore",
-  });
+  try {
+    execFileSync("pnpm", ["exec", "prisma", "migrate", "deploy"], {
+      env: { ...process.env, DATABASE_URL: url },
+      stdio: "pipe",
+    });
+  } catch (err) {
+    const stderr = (err as { stderr?: Buffer }).stderr?.toString().trim() ?? "";
+    throw new Error(
+      "Gagal menerapkan migrasi ke TEST_DATABASE_URL. Jalankan `pnpm db:up`, " +
+        "atau kosongkan TEST_DATABASE_URL untuk melewati test integrasi.\n" +
+        stderr,
+      { cause: err },
+    );
+  }
 }

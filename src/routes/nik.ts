@@ -1,7 +1,7 @@
 import { OpenAPIHono, createRoute, z } from "@hono/zod-openapi";
 import { parseNik, type NikParseResult } from "../core/nik.js";
-import { PROBLEM_CONTENT_TYPE } from "../lib/errors.js";
 import { requireJson, validationHook } from "../middleware/errors.js";
+import { COMMON_ERROR_RESPONSES } from "./shared.js";
 
 const NikRequest = z
   .object({ nik: z.string().openapi({ examples: ["3171014501900001"] }) })
@@ -33,21 +33,6 @@ const NikResult = z
   })
   .openapi("NikResult");
 
-const Problem = z
-  .object({
-    type: z.string(),
-    title: z.string(),
-    status: z.number().int(),
-    detail: z.string().optional(),
-    request_id: z.string(),
-  })
-  .openapi("Problem");
-
-const problemResponse = (description: string) => ({
-  description,
-  content: { [PROBLEM_CONTENT_TYPE]: { schema: Problem } },
-});
-
 export const parseNikRoute = createRoute({
   method: "post",
   path: "/nik/parse",
@@ -59,9 +44,7 @@ export const parseNikRoute = createRoute({
   },
   responses: {
     200: { description: "Hasil parsing", content: { "application/json": { schema: NikResult } } },
-    400: problemResponse("Body tidak valid"),
-    413: problemResponse("Body melebihi batas ukuran"),
-    415: problemResponse("Content-Type bukan application/json"),
+    ...COMMON_ERROR_RESPONSES,
   },
 });
 

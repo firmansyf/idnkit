@@ -11,6 +11,7 @@ import { errorHandler, notFoundHandler, validationHook } from "./middleware/erro
 import { metering } from "./middleware/metering.js";
 import { rateLimit } from "./middleware/rate-limit.js";
 import { nikRoutes } from "./routes/nik.js";
+import { phoneRoutes } from "./routes/phone.js";
 
 export const MAX_BODY_BYTES = 10 * 1024;
 
@@ -45,6 +46,7 @@ export function createApp(deps: AppDeps) {
 
   // CORS menyusul (CLAUDE.md: origin eksplisit, bukan "*").
   app.route("/v1", nikRoutes({ now }));
+  app.route("/v1", phoneRoutes());
 
   app.notFound(notFoundHandler);
   app.onError(errorHandler(log));

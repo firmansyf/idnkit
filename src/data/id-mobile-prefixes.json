@@ -1,0 +1,21 @@
+{
+  "version": "2026-11-28",
+  "source": [
+    "https://en.wikipedia.org/wiki/Telephone_numbers_in_Indonesia (revisi oldid=1379255128, bagian GSM Mobile Wireless)",
+    "https://www.agitya.com/2026/08/kode-nomor-depan-hp-indonesia.html",
+    "https://maxsi.id/web/ciri-awalan-nomor-hp-operator-di-indonesia/"
+  ],
+  "note": "Alokasi prefix awal per merek. BUKAN operator saat ini: nomor bisa pindah operator (MNP). Indosat & Tri di bawah Indosat Ooredoo Hutchison; XL, Axis & Smartfren di bawah XLSMART. Prefix yang diperdebatkan (0854, 0890-0894) dan CDMA lama (0827, 0828) sengaja tidak dimasukkan. Kunci = 3 digit pertama nomor nasional tanpa awalan 0.",
+  "prefixes": {
+    "811": "Telkomsel", "812": "Telkomsel", "813": "Telkomsel",
+    "821": "Telkomsel", "822": "Telkomsel", "823": "Telkomsel",
+    "851": "Telkomsel", "852": "Telkomsel", "853": "Telkomsel",
+    "814": "Indosat", "815": "Indosat", "816": "Indosat",
+    "855": "Indosat", "856": "Indosat", "857": "Indosat", "858": "Indosat",
+    "895": "Tri", "896": "Tri", "897": "Tri", "898": "Tri", "899": "Tri",
+    "817": "XL", "818": "XL", "819": "XL", "859": "XL", "877": "XL", "878": "XL",
+    "831": "Axis", "832": "Axis", "833": "Axis", "838": "Axis",
+    "881": "Smartfren", "882": "Smartfren", "883": "Smartfren", "884": "Smartfren",
+    "885": "Smartfren", "886": "Smartfren", "887": "Smartfren", "888": "Smartfren", "889": "Smartfren"
+  }
+}
