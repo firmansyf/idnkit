@@ -5,7 +5,9 @@ Nama produk: **idnkit**. Public API + paket npm untuk validasi dan parsing data 
 
 Penamaan:
 - Paket npm inti (hasil ekstrak `core/`): `@yusuf-dev/idnkit` (folder `packages/idnkit`)
-- Repo API hosted: `idnkit-api`
+- Repo API hosted: `idnkit-api` — DITUNDA (keputusan 29 Nov 2026: belum dibuka untuk umum dalam waktu dekat).
+  Kode API tetap dirawat (CI hijau). Sebelum dibuka: review keamanan, deploy, kebijakan privasi/syarat
+  layanan (UU PDP 27/2022, NIK = data pribadi), cara pelanggan mendapat API key, endpoint `GET /v1/usage`.
 - Status: nama tanpa scope `idnkit` DITOLAK npm saat publish (28 Nov 2026: "too similar to existing package pdfkit"),
   walau `npm view idnkit` 404. Dipakai scope akun npm `@yusuf-dev` (akun yang sama dengan `lumen-cli`). Domain dan merek dagang belum dicek.
 
@@ -125,7 +127,8 @@ Catatan setup:
 - `esbuild` diizinkan menjalankan build script lewat `allowBuilds` di `pnpm-workspace.yaml` (dibutuhkan tsx/vitest).
 - ESLint melarang paket `idnkit` mengimpor hono/prisma/`node:*`, dan melarang `console.log` (hanya `warn`/`error`).
 - Paket `idnkit`: lisensi MIT, ESM + `.d.ts`, Node >= 22.12 (di bawahnya impor JSON memunculkan peringatan).
-  Dipublikasikan: `@yusuf-dev/idnkit@0.1.0` (29 Nov 2026, dari lokal, tanpa provenance). Rilis: `packages/idnkit/RELEASING.md` (tag `idnkit-vX.Y.Z` → workflow
+  Dipublikasikan: `@yusuf-dev/idnkit@0.1.1` (29 Nov 2026, lewat workflow + provenance SLSA; 0.1.0 dari lokal tanpa
+  provenance). Trusted publisher npm terpasang (stage publish saja). Rilis: `packages/idnkit/RELEASING.md` (tag `idnkit-vX.Y.Z` → workflow
   `release-idnkit.yml` → `npm stage publish` → disetujui manual dengan 2FA). Cek paket:
   `pnpm --filter @yusuf-dev/idnkit lint:package` (publint + attw). `pnpm build` membangun paket dulu, baru API.
 - Prisma 7 (generator `prisma-client` + `@prisma/adapter-pg`). Prisma 8 masih RC saat dipasang.
