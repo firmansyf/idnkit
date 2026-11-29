@@ -7,6 +7,10 @@ Selama versi masih `0.x`, perubahan yang tidak kompatibel bisa terjadi di rilis 
 
 ## [Unreleased]
 
+### Diubah
+
+- Metadata paket: `homepage` menunjuk ke https://yflabstudio.com/docs/products/idnkit.
+
 ## [0.1.1] - 2026-11-29
 
 Rilis pertama yang dipublikasikan dari GitHub Actions (trusted publishing) dengan provenance npm.
