@@ -7,6 +7,15 @@ Selama versi masih `0.x`, perubahan yang tidak kompatibel bisa terjadi di rilis 
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-11-29
+
+Rilis pertama yang dipublikasikan dari GitHub Actions (trusted publishing) dengan provenance npm.
+Tidak ada perubahan kode maupun data.
+
+### Diubah
+
+- README: badge versi npm.
+
 ## [0.1.0] - 2026-11-29
 
 Rilis pertama.
@@ -22,5 +31,6 @@ Rilis pertama.
 - `validateNpwp`: format NPWP 15 digit dan 16 digit sesuai PMK 112/PMK.03/2022 jo. PMK 136/2023.
 - Data referensi berversi dengan sumber di `dist/data/`.
 
-[Unreleased]: https://github.com/firmansyf/idnkit/compare/idnkit-v0.1.0...HEAD
+[Unreleased]: https://github.com/firmansyf/idnkit/compare/idnkit-v0.1.1...HEAD
+[0.1.1]: https://github.com/firmansyf/idnkit/compare/idnkit-v0.1.0...idnkit-v0.1.1
 [0.1.0]: https://github.com/firmansyf/idnkit/releases/tag/idnkit-v0.1.0
