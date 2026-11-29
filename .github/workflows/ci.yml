@@ -77,7 +77,7 @@ jobs:
         run: |
           mkdir consumer && cd consumer
           npm init -y > /dev/null
-          npm install --no-audit --no-fund "$RUNNER_TEMP"/pack/idnkit-*.tgz
+          npm install --no-audit --no-fund "$RUNNER_TEMP"/pack/*.tgz
           cp "$GITHUB_WORKSPACE/packages/idnkit/scripts/smoke.mjs" .
           node smoke.mjs 2>&1 | tee out.txt
           if grep -q "ExperimentalWarning" out.txt; then echo "::error::ExperimentalWarning di Node ${{ matrix.node }}"; exit 1; fi

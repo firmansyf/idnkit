@@ -125,7 +125,7 @@ Catatan setup:
 - `esbuild` diizinkan menjalankan build script lewat `allowBuilds` di `pnpm-workspace.yaml` (dibutuhkan tsx/vitest).
 - ESLint melarang paket `idnkit` mengimpor hono/prisma/`node:*`, dan melarang `console.log` (hanya `warn`/`error`).
 - Paket `idnkit`: lisensi MIT, ESM + `.d.ts`, Node >= 22.12 (di bawahnya impor JSON memunculkan peringatan).
-  Belum dipublikasikan. Rilis: `packages/idnkit/RELEASING.md` (tag `idnkit-vX.Y.Z` → workflow
+  Dipublikasikan: `@yusuf-dev/idnkit@0.1.0` (29 Nov 2026, dari lokal, tanpa provenance). Rilis: `packages/idnkit/RELEASING.md` (tag `idnkit-vX.Y.Z` → workflow
   `release-idnkit.yml` → `npm stage publish` → disetujui manual dengan 2FA). Cek paket:
   `pnpm --filter @yusuf-dev/idnkit lint:package` (publint + attw). `pnpm build` membangun paket dulu, baru API.
 - Prisma 7 (generator `prisma-client` + `@prisma/adapter-pg`). Prisma 8 masih RC saat dipasang.

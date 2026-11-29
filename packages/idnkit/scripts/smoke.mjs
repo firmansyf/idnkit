@@ -1,5 +1,5 @@
 // Smoke test paket hasil `npm pack`, dijalankan dari proyek konsumen kosong:
-//   npm install ./idnkit-x.y.z.tgz && node smoke.mjs
+//   npm install ./yusuf-dev-idnkit-x.y.z.tgz && node smoke.mjs
 // Memastikan ESM + data JSON (import attributes) berfungsi di versi Node yang didukung.
 import assert from "node:assert/strict";
 import {
