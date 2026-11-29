@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "Validasi dan parsing format data Indonesia (NIK, nomor HP, plat nomor, NPWP)",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "type": "module",
   "engines": {
     "node": ">=24"

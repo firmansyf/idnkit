@@ -14,6 +14,7 @@
   <img src="https://img.shields.io/badge/Status-Under%20Development-blue" alt="Status: Under Development" />
   <img src="https://img.shields.io/badge/Developed%20by-YF%20Labs-indigo" alt="Developed by YF Labs" />
   <img src="https://img.shields.io/npm/v/@yusuf-dev/idnkit" alt="npm version" />
+  <img src="https://img.shields.io/badge/License-MIT-yellow" alt="License: MIT" />
   <img src="https://img.shields.io/badge/Node.js-%3E%3D24-brightgreen" alt="Node.js >= 24" />
 </p>
 
@@ -103,3 +104,12 @@ tests/
 ## <img src="./assets/icon.svg" alt="YF Labs" width="22" height="22" style="vertical-align: -3px;" /> About YF Labs
 
 idnkit is engineered under **YF Labs** (Research & Developer Tooling) by Yusuf Firmansyah, focused on crafting modern, high-performance developer tools with exceptional developer experience.
+
+## Lisensi
+
+MIT License
+
+Copyright (c) 2026 Yusuf Firmansyah
+
+Lihat [`LICENSE`](./LICENSE). Data wilayah administrasi di paket npm berasal dari pihak ketiga
+(MIT, lihat [`packages/idnkit/THIRD_PARTY_NOTICES.md`](./packages/idnkit/THIRD_PARTY_NOTICES.md)).
