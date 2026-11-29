@@ -1,6 +1,6 @@
 {
   "name": "@yusuf-dev/idnkit",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Validasi dan parsing format data Indonesia: NIK, nomor HP, plat nomor, NPWP. Hanya format, bukan verifikasi identitas.",
   "keywords": [
     "indonesia",
